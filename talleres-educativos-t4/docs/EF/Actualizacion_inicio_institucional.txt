@@ -1,0 +1,33 @@
+ACTUALIZACIÓN VISUAL DEL ACCESO · 28 DE NOVIEMBRE DE 2026
+
+La portada se renovó después de la elaboración del informe final. La captura
+histórica de configuración de acceso del informe corresponde al diseño anterior.
+Las capturas Inicio_configuracion.png e Inicio_institucional.png muestran la
+versión actual. El funcionamiento académico descrito en el informe se conserva.
+
+CAMBIOS
+- Foto referencial de la I. E. Toribio Casanova López, Cajamarca, integrada al JAR.
+- Panel de identidad, tipografía más legible y combinación azul y dorado.
+- Formulario centrado para crear el acceso o ingresar con la clave existente.
+- Casilla Mostrar contraseña para ambos campos de la configuración inicial.
+- Distribución comprobada en 1080 x 700 y en el mínimo de 900 x 640.
+
+ORGANIZACIÓN DEL CÓDIGO
+AccesoSwing.java: campos, eventos y proceso de ingreso.
+EstiloAcceso.java: colores, tipografía, campos y botón del acceso.
+PanelInstitucional.java: fotografía, superposición de color y rótulos.
+recursos/FUENTES.txt: procedencia de la fotografía.
+
+VERIFICACIÓN REALIZADA
+Compilación con Ant: BUILD SUCCESSFUL.
+Recorrido Swing de la aplicación: creación de acceso por botón, tres pestañas,
+consulta JOIN y rechazo de DNI inválido con datos ficticios.
+Verificación adicional desde el JAR: recurso fotográfico disponible, creación de
+credenciales, mostrar y ocultar contraseña, ventana mínima, rechazo de contraseña
+incorrecta e ingreso con contraseña correcta. Resultado: OK.
+Todas estas comprobaciones se realizaron con carpetas temporales de demostración.
+
+PARA VER EL CAMBIO EN NETBEANS
+Abrir 03_Software/talleres-educativos-t4, seleccionar Limpiar y construir y luego
+Ejecutar proyecto. Mantener src/talleres/recursos junto al resto del código.
+Si ya existe datos/acceso.txt, se conserva la contraseña previamente configurada.

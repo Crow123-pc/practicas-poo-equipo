@@ -48,6 +48,7 @@ Los documentos T4 conservados en `docs/` son antecedentes. Para esta evaluación
 | --- | --- |
 | Arranque | `Main.java` |
 | Ventanas y pestañas | `AccesoSwing.java`, `VistaPrincipal.java` |
+| Diseño de la portada y fotografía | `EstiloAcceso.java`, `PanelInstitucional.java`, `recursos/` |
 | Campos, etiquetas y tablas | `ComponentesUI.java`, `Panel*.java` |
 | Eventos, try/catch y mensajes | `AccionesUI.boton`, `AccesoSwing.ingresar` |
 | Formatos y rangos | `Validador.java`, `ComponentesUI.fechaHora` |
@@ -57,4 +58,6 @@ Los documentos T4 conservados en `docs/` son antecedentes. Para esta evaluación
 | Composición | `Taller` crea su `Horario` |
 | Actividades educativas | `Agenda`, `Material`, `PreguntaTaller`, `Respuesta`, `Satisfaccion` |
 
-La portada usa la I. E. Toribio Casanova como contexto de campo. “TC” es un emblema tipográfico. El programa es un prototipo académico y no se afirma una instalación real en la institución.
+La portada usa la I. E. Toribio Casanova López, Cajamarca, como contexto de campo. Tiene un panel fotográfico, formulario de acceso y opción **Mostrar contraseña**. La foto está incluida en el JAR y se muestra sin conexión a Internet. La configuración inicial pide confirmar la clave; las aperturas posteriores solicitan solamente la contraseña.
+
+La fotografía referencial fue publicada por [Agencia Andina en 2015](https://andina.pe/agencia/noticia-cajamarca-investigan-a-autoridades-deficiencias-construccion-colegio-549617.aspx). Su procedencia se registra en `src/talleres/recursos/FUENTES.txt`. “TC” es un emblema tipográfico del proyecto. El programa es un prototipo académico y no se afirma una instalación real en la institución.

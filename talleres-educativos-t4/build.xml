@@ -19,6 +19,9 @@
     </target>
     <target name="-post-compile">
         <copy file="src/talleres/esquema.sql" todir="${build.classes.dir}/talleres"/>
+        <copy todir="${build.classes.dir}/talleres/recursos">
+            <fileset dir="src/talleres/recursos"/>
+        </copy>
     </target>
     <target name="-post-jar">
         <mkdir dir="${dist.dir}/lib"/>
