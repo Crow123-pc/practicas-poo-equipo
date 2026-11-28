@@ -1,0 +1,57 @@
+classDiagram
+direction LR
+
+class Persona {
+  <<abstract>>
+  -String codigo
+  -String nombre
+  -String apellido
+  -String dni
+  +codigo() String
+  +nombreCompleto() String
+}
+class Participante {
+  -int edad
+  -String grado
+}
+class Docente {
+  -String area
+}
+class Expositor {
+  -String especialidad
+}
+class Tema {
+  -String codigo
+  -String nombre
+  -String descripcion
+}
+class Horario {
+  -LocalDateTime inicio
+  -LocalDateTime fin
+}
+class Taller {
+  -String codigo
+  -String titulo
+  -String descripcion
+  -Horario horario
+  -int cupo
+  -String temaCodigo
+  -String docenteCodigo
+  -String expositorCodigo
+}
+class Inscripcion {
+  -String tallerCodigo
+  -String participanteCodigo
+  -Asistencia asistencia
+  -Integer nota
+}
+
+Persona <|-- Participante
+Persona <|-- Docente
+Persona <|-- Expositor
+Taller *-- "1" Horario : crea y contiene
+Tema "1" -- "0..*" Taller : clasifica por codigo
+Docente "1" -- "0..*" Taller : coordina por codigo
+Expositor "1" -- "0..*" Taller : presenta por codigo
+Taller "1" -- "0..*" Inscripcion : recibe
+Participante "1" -- "0..*" Inscripcion : realiza

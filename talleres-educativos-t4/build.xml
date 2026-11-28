@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="TalleresEducativosT4" default="jar" basedir=".">
+    <description>Sistema de gestión de talleres educativos, Java 17</description>
+    <import file="nbproject/build-impl.xml"/>
+    <target name="-do-compile" depends="init,deps-jar,-pre-pre-compile,-pre-compile,-copy-persistence-xml,-compile-depend" if="have.sources">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" encoding="${source.encoding}"
+               release="17" includes="${includes}" excludes="${excludes}" debug="${javac.debug}"
+               includeantruntime="false">
+            <classpath path="${javac.classpath}"/>
+        </javac>
+    </target>
+    <target name="-do-compile-single" depends="init,deps-jar,-pre-pre-compile">
+        <fail unless="javac.includes">Seleccione un archivo Java para compilar.</fail>
+        <javac srcdir="${src.dir}" sourcepath="${src.dir}" destdir="${build.classes.dir}"
+               encoding="${source.encoding}" release="17" includes="${javac.includes}"
+               debug="${javac.debug}" includeantruntime="false">
+            <classpath path="${javac.classpath}:${build.classes.dir}"/>
+        </javac>
+    </target>
+    <target name="pruebas" depends="compile" description="Compila y ejecuta las pruebas de negocio">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}"
+               encoding="UTF-8" release="17" includeantruntime="false">
+            <classpath><pathelement location="${build.classes.dir}"/></classpath>
+        </javac>
+        <java classname="talleres.PruebasT4" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+                <pathelement location="${build.test.classes.dir}"/>
+            </classpath>
+        </java>
+        <java classname="talleres.PruebasAceptacionT4" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+                <pathelement location="${build.test.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+</project>
