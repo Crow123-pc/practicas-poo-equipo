@@ -15,6 +15,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
+import javax.swing.BoxLayout;
+import javax.swing.Box;
 
 /** Portada y acceso local para la I. E. Toribio Casanova. */
 public final class AccesoSwing extends JFrame {
@@ -27,9 +29,11 @@ public final class AccesoSwing extends JFrame {
         super("Acceso | Gestión de talleres educativos");
         this.credenciales = credenciales;
         this.datos = datos;
+        clave.setName("acceso.clave");
+        repeticion.setName("acceso.confirmacion");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(480, 440);
-        setMinimumSize(new Dimension(420, 380));
+        setSize(580, 520);
+        setMinimumSize(new Dimension(560, 500));
         setLocationRelativeTo(null);
         JPanel fondo = new JPanel(new BorderLayout(0, 18));
         fondo.setBorder(BorderFactory.createEmptyBorder(25, 38, 30, 38));
@@ -44,9 +48,15 @@ public final class AccesoSwing extends JFrame {
         JLabel escuela = new JLabel("I. E. Toribio Casanova", SwingConstants.CENTER);
         escuela.setFont(escuela.getFont().deriveFont(Font.BOLD, 21f));
         JLabel sistema = new JLabel("Gestión de talleres educativos", SwingConstants.CENTER);
-        JPanel cabecera = new JPanel(new GridLayout(0, 1, 0, 7));
+        JPanel cabecera = new JPanel();
+        cabecera.setLayout(new BoxLayout(cabecera, BoxLayout.Y_AXIS));
         cabecera.setOpaque(false);
-        cabecera.add(emblema); cabecera.add(escuela); cabecera.add(sistema);
+        emblema.setAlignmentX(CENTER_ALIGNMENT);
+        emblema.setMaximumSize(new Dimension(90,90));
+        escuela.setAlignmentX(CENTER_ALIGNMENT);
+        sistema.setAlignmentX(CENTER_ALIGNMENT);
+        cabecera.add(emblema); cabecera.add(Box.createVerticalStrut(14));
+        cabecera.add(escuela); cabecera.add(Box.createVerticalStrut(8)); cabecera.add(sistema);
         fondo.add(cabecera, BorderLayout.NORTH);
 
         JPanel campos = new JPanel(new GridLayout(0, 1, 0, 7));

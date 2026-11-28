@@ -1,0 +1,1 @@
+GUI EF: creación de acceso e ingreso por botón, 3 pestañas, consulta JOIN y rechazo DNI capturados con datos ficticios.

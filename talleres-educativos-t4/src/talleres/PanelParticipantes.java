@@ -49,6 +49,8 @@ final class PanelParticipantes extends JPanel {
             mostrar(servicio.listarParticipantes());
         });
         acciones.boton(botones, "Eliminar", () -> {
+            ActividadesUI.confirmar(this, "¿Eliminar al participante " + ComponentesUI.texto(codigo) + "?",
+                    "Confirmar eliminación de participante");
             servicio.eliminarParticipante(ComponentesUI.texto(codigo));
             mostrar(servicio.listarParticipantes());
         });

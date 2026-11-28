@@ -1,0 +1,19 @@
+digraph Arch {
+ graph [rankdir=TB,bgcolor=white,pad=.3,label="Arquitectura y flujo de una operación",labelloc=t,fontname="Helvetica-Bold",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#eff5fa",fontname=Helvetica,fontsize=13,color="#34566f",margin=.2];
+ edge [fontname=Helvetica,fontsize=11,color="#34566f"];
+ UI[label="Presentación Swing
+AccesoSwing, VistaPrincipal, Paneles y diálogos"];
+ Service[label="ServicioTalleres
+Casos de uso y reglas de integridad"];
+ Val[label="Validador y dominio
+Formatos, rangos e invariantes"];
+ Repo[label="RepositorioJdbc
+PreparedStatement, ResultSet y transacciones"];
+ Conexion[label="ConexionBD
+DriverManager y URL H2 local"];
+ DB[label="H2
+Tablas, PK, FK y CHECK",shape=cylinder];
+ UI->Service[label="evento y datos"];Service->Val[style=dashed,label="valida"];Service->Repo[label="consulta / guardar"];
+ Repo->Conexion[label="abre conexión"];Conexion->DB[label="JDBC + SQL"];
+ }

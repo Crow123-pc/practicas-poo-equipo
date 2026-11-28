@@ -8,6 +8,7 @@ import java.awt.GridLayout;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -18,7 +19,8 @@ import javax.swing.table.DefaultTableModel;
 
 /** Construcción visual y conversión de entradas; las reglas de negocio están en el servicio. */
 final class ComponentesUI {
-    private static final DateTimeFormatter FECHA_HORA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private static final DateTimeFormatter FECHA_HORA = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm")
+            .withResolverStyle(ResolverStyle.STRICT);
     private ComponentesUI() { }
 
     static JTextField campo(String nombre, String inicial) {

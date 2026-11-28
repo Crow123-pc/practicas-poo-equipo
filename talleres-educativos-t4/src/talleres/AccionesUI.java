@@ -26,6 +26,7 @@ final class AccionesUI {
                 estado.setForeground(new Color(24, 91, 66));
                 estado.setText("Operación completada: " + titulo);
             } catch (Cancelada cancelada) {
+                estado.setForeground(new Color(60, 70, 85));
                 estado.setText("Operación cancelada");
             } catch (IllegalArgumentException | IOException error) {
                 estado.setForeground(new Color(165, 43, 43));

@@ -13,7 +13,7 @@ public final class Main {
             catch (Exception ignorado) { /* Se usa el aspecto estándar de Swing. */ }
             Path carpeta = Path.of("datos");
             new AccesoSwing(new Credenciales(carpeta.resolve("acceso.txt")),
-                    carpeta.resolve("sistema_t4.csv")).setVisible(true);
+                    carpeta.resolve("sistema_ef")).setVisible(true);
         });
     }
 }

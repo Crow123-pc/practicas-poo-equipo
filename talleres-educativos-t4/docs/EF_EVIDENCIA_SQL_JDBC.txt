@@ -1,0 +1,49 @@
+VERIFICACIÓN SQL JDBC EF — 28 de noviembre de 2026, hora de Lima
+
+Comando: ant jar pruebas (JDK26 de NetBeans, compilación --release17, Ant1.10.17).
+Resultado: BUILD SUCCESSFUL. 137 casos/comprobaciones:
+25 integridad +60 RF01–RF30 +31 RF31–RF40 y extensión +5 fechas +4 rutas +12 JDBC.
+Archivo: docs/ejecucion_pruebas_ef.txt.
+
+Las pruebas JDBC usan una base H2 real en carpeta temporal. Verifican:
+- alta y lectura de participantes, talleres y todos los registros extendidos;
+- actualización SQL de participante y taller;
+- eliminación SQL de participante y taller sin relaciones pendientes;
+- filtro por grado con PreparedStatement;
+- JOIN inscripción/taller/persona con resultados y nota;
+- entrada tipo inyección SQL tratada como valor y sin resultados ajenos;
+- restricción UNIQUE y rollback que conserva la base previa;
+- rechazo de referencia inexistente por FOREIGN KEY;
+- generación de respaldo lógico SQL y físico ZIP;
+- restauración del SQL en otra base nueva y recuperación de los resultados.
+
+PRUEBA ADICIONAL DE DISTRIBUCIÓN
+Se copió solamente dist/ a /private/tmp/ef-portable-dist y se ejecutó:
+java -cp /private/tmp/ef-portable-dist/talleres-educativos-t4.jar talleres.GestionBaseDatos crear /private/tmp/ef-portable-dist/datos/prueba
+Resultado: base creada; controlador resuelto a través de Class-Path del manifiesto,
+sin classpath externo ni descarga. Esto comprueba cambio de ruta en este mismo
+Mac. No equivale a una prueba en otra computadora física ni a otro sistema operativo.
+
+RESPALDOS INCLUIDOS
+base_datos/respaldo_demo.sql y base_datos/respaldo_demo.zip generados con H2.
+Se restauró el SQL a /private/tmp/ef-restaurada-oficial/sistema y se leyó por repositorio.
+Se restauró el ZIP usando org.h2.tools.Restore a /private/tmp/ef-restaurada-zip/sistema
+y se abrió y leyó con el mismo repositorio. Ambos procedimientos conformes.
+Todos los nombres, DNI y resultados de esos respaldos son ficticios.
+
+RUTAS DE IMPLEMENTACIÓN
+ConexionBD: DriverManager.getConnection, ruta H2 y cierre de conexiones.
+RepositorioJdbc.cargar: SELECT de entidades.
+RepositorioJdbc.guardar: INSERT / UPDATE / DELETE parametrizados; commit y rollback.
+RepositorioJdbc.participantesPorGrado: WHERE LOWER(grado)=LOWER(?).
+RepositorioJdbc.resultadosTaller: JOIN de tres tablas y filtro de taller.
+RepositorioJdbc.respaldo: SCRIPT TO y BACKUP TO.
+GestionBaseDatos: crear/demo/respaldo/restaurar con CLI y rechazo de sobrescritura.
+
+DEPENDENCIA
+H2 2.3.232 original; SHA256 verificado:
+8dae62d22db8982c3dcb3826edb9c727c5d302063a67eef7d63d82de401f07d3
+Fuente oficial Maven y licencia íntegra: lib/LEEME_H2.txt y lib/LICENSE_H2.txt.
+Referencias oficiales: https://h2database.com/html/tutorial.html
+https://h2database.com/html/features.html
+https://h2database.com/html/license.html

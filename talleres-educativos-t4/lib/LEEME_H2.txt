@@ -1,0 +1,8 @@
+H2 Database Engine 2.3.232 (artefacto oficial com.h2database:h2:2.3.232)
+URL: https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar
+SHA-256: 8dae62d22db8982c3dcb3826edb9c727c5d302063a67eef7d63d82de401f07d3
+Licencia dual MPL 2.0 o EPL 1.0. Se distribuye el JAR original sin modificaciones.
+Licencias: https://h2database.com/html/license.html
+Fuente: https://github.com/h2database/h2database/tree/version-2.3.232
+Documentación JDBC: https://h2database.com/html/tutorial.html
+Se incluye localmente para que el sistema se instale sin conexión a Internet.

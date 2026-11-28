@@ -43,6 +43,8 @@ final class PanelTalleres extends JPanel {
         acciones.boton(botones, "Buscar", () -> mostrar(List.of(servicio.buscarTaller(ComponentesUI.texto(codigo)))));
         acciones.boton(botones, "Actualizar", () -> { guardar(true); mostrar(servicio.listarTalleres()); });
         acciones.boton(botones, "Eliminar", () -> {
+            ActividadesUI.confirmar(padre, "¿Eliminar el taller " + ComponentesUI.texto(codigo)
+                    + "?\nTambién se eliminarán su agenda, materiales y asignaciones de preguntas.", "Confirmar eliminación de taller");
             servicio.eliminarTaller(ComponentesUI.texto(codigo)); mostrar(servicio.listarTalleres());
         });
         acciones.boton(botones, "Filtrar fechas", () -> mostrar(servicio.filtrarTalleresPorFechas(
@@ -58,6 +60,8 @@ final class PanelTalleres extends JPanel {
         acciones.boton(botones, "Nuevo docente", () -> CatalogosUI.nuevoDocente(padre, servicio));
         acciones.boton(botones, "Nuevo expositor", () -> CatalogosUI.nuevoExpositor(padre, servicio));
         acciones.boton(botones, "Ver catálogos", () -> CatalogosUI.mostrar(padre, servicio));
+        acciones.boton(botones, "Agenda y materiales", () -> ActividadesUI.agendaYMateriales(padre, servicio, ComponentesUI.texto(codigo)));
+        acciones.boton(botones, "Banco de preguntas", () -> ActividadesUI.bancoPreguntas(padre, servicio, ComponentesUI.texto(codigo)));
         mostrar(servicio.listarTalleres());
         add(ComponentesUI.vista("Talleres", "Primero registre tema, docente y expositor. El título puede repetirse en otra edición.",
                 ComponentesUI.formulario("Código", codigo, "Título", titulo, "Descripción", descripcion,

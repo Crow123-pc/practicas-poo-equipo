@@ -1,0 +1,529 @@
+Buildfile: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build.xml
+
+-pre-init:
+
+-init-private:
+
+-init-user:
+
+-init-project:
+
+-init-macrodef-property:
+
+-init-modules-supported:
+
+-do-init:
+
+-post-init:
+
+-init-check:
+
+-init-ap-cmdline-properties:
+
+-init-macrodef-modulename:
+
+-init-source-module-properties:
+
+-init-macrodef-javac-with-module:
+
+-init-macrodef-javac-with-processors:
+
+-init-macrodef-javac-without-processors:
+
+-init-macrodef-javac:
+
+-init-macrodef-test-impl:
+
+-init-macrodef-junit-init:
+
+-init-test-properties:
+
+-init-macrodef-junit-prototype-with-module:
+
+-init-macrodef-junit-prototype-without-module:
+
+-init-macrodef-junit-single:
+
+-init-macrodef-junit-batch:
+
+-init-macrodef-junit:
+
+-init-macrodef-junit-impl:
+
+-init-macrodef-testng:
+
+-init-macrodef-testng-impl:
+
+-init-macrodef-test:
+
+-init-macrodef-junit-debug-impl:
+
+-init-macrodef-test-debug-junit:
+
+-init-macrodef-testng-debug:
+
+-init-macrodef-testng-debug-impl:
+
+-init-macrodef-test-debug-testng:
+
+-init-macrodef-test-debug:
+
+-init-debug-args:
+
+-init-macrodef-nbjpda:
+
+-init-macrodef-debug:
+
+-init-macrodef-java-with-module:
+
+-init-macrodef-java-with-unnamed-module:
+
+-init-macrodef-java-without-module:
+
+-init-macrodef-java:
+
+-init-presetdef-jar:
+
+-init-ap-cmdline-supported:
+
+-init-ap-cmdline:
+
+init:
+
+-deps-clean-init:
+
+deps-clean:
+
+-warn-already-built-clean:
+[propertyfile] Updating property file: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/built-clean.properties
+
+-do-clean:
+   [delete] Deleting directory /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build
+
+-post-clean:
+
+clean:
+
+-pre-init:
+
+-init-private:
+
+-init-user:
+
+-init-project:
+
+-init-macrodef-property:
+
+-init-modules-supported:
+
+-do-init:
+
+-post-init:
+
+-init-check:
+
+-init-ap-cmdline-properties:
+
+-init-macrodef-modulename:
+
+-init-source-module-properties:
+
+-init-macrodef-javac-with-module:
+
+-init-macrodef-javac-with-processors:
+
+-init-macrodef-javac-without-processors:
+
+-init-macrodef-javac:
+
+-init-macrodef-test-impl:
+
+-init-macrodef-junit-init:
+
+-init-test-properties:
+
+-init-macrodef-junit-prototype-with-module:
+
+-init-macrodef-junit-prototype-without-module:
+
+-init-macrodef-junit-single:
+
+-init-macrodef-junit-batch:
+
+-init-macrodef-junit:
+
+-init-macrodef-junit-impl:
+
+-init-macrodef-testng:
+
+-init-macrodef-testng-impl:
+
+-init-macrodef-test:
+
+-init-macrodef-junit-debug-impl:
+
+-init-macrodef-test-debug-junit:
+
+-init-macrodef-testng-debug:
+
+-init-macrodef-testng-debug-impl:
+
+-init-macrodef-test-debug-testng:
+
+-init-macrodef-test-debug:
+
+-init-debug-args:
+
+-init-macrodef-nbjpda:
+
+-init-macrodef-debug:
+
+-init-macrodef-java-with-module:
+
+-init-macrodef-java-with-unnamed-module:
+
+-init-macrodef-java-without-module:
+
+-init-macrodef-java:
+
+-init-presetdef-jar:
+
+-init-ap-cmdline-supported:
+
+-init-ap-cmdline:
+
+init:
+
+-deps-jar-init:
+
+deps-jar:
+    [mkdir] Created dir: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build
+
+-warn-already-built-jar:
+[propertyfile] Updating property file: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/built-jar.properties
+
+-check-automatic-build:
+
+-clean-after-automatic-build:
+
+-verify-automatic-build:
+
+-pre-pre-compile:
+    [mkdir] Created dir: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/classes
+
+-pre-compile:
+
+-copy-persistence-xml:
+
+-compile-depend:
+
+-do-compile:
+    [javac] Compiling 33 source files to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/classes
+
+-post-compile:
+     [copy] Copying 1 file to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/classes/talleres
+
+compile:
+
+-pre-jar:
+
+-check-module-main-class:
+
+-set-module-main-class:
+
+-pre-pre-jar:
+    [mkdir] Created dir: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/dist
+
+-do-jar-create-manifest:
+
+-do-jar-copy-manifest:
+     [copy] Copying 1 file to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build
+
+-do-jar-set-mainclass:
+
+-do-jar-set-profile:
+
+-do-jar-set-splashscreen:
+
+-check-do-mkdist:
+
+-do-jar-jar:
+[j2seproject1:jar] Building jar: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/dist/talleres-educativos-t4.jar
+     [echo] To run this application from the command line without Ant, try:
+     [echo] /Applications/Apache NetBeans.app/Contents/Home/bin/java -cp /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/lib/h2-2.3.232.jar:/Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/dist/talleres-educativos-t4.jar talleres.Main
+
+-init-macrodef-copylibs:
+
+-do-jar-copylibs:
+
+-do-jar-delete-manifest:
+
+-do-jar-without-libraries:
+
+-do-jar-with-libraries:
+
+-post-jar:
+    [mkdir] Created dir: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/dist/lib
+     [copy] Copying 1 file to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/dist/lib
+
+-do-jar:
+
+-pre-deploy:
+
+-check-jlink:
+
+-do-deploy:
+
+-post-deploy:
+
+deploy:
+
+jar:
+
+-pre-init:
+
+-init-private:
+
+-init-user:
+
+-init-project:
+
+-init-macrodef-property:
+
+-init-modules-supported:
+
+-do-init:
+
+-post-init:
+
+-init-check:
+
+-init-ap-cmdline-properties:
+
+-init-macrodef-modulename:
+
+-init-source-module-properties:
+
+-init-macrodef-javac-with-module:
+
+-init-macrodef-javac-with-processors:
+
+-init-macrodef-javac-without-processors:
+
+-init-macrodef-javac:
+
+-init-macrodef-test-impl:
+
+-init-macrodef-junit-init:
+
+-init-test-properties:
+
+-init-macrodef-junit-prototype-with-module:
+
+-init-macrodef-junit-prototype-without-module:
+
+-init-macrodef-junit-single:
+
+-init-macrodef-junit-batch:
+
+-init-macrodef-junit:
+
+-init-macrodef-junit-impl:
+
+-init-macrodef-testng:
+
+-init-macrodef-testng-impl:
+
+-init-macrodef-test:
+
+-init-macrodef-junit-debug-impl:
+
+-init-macrodef-test-debug-junit:
+
+-init-macrodef-testng-debug:
+
+-init-macrodef-testng-debug-impl:
+
+-init-macrodef-test-debug-testng:
+
+-init-macrodef-test-debug:
+
+-init-debug-args:
+
+-init-macrodef-nbjpda:
+
+-init-macrodef-debug:
+
+-init-macrodef-java-with-module:
+
+-init-macrodef-java-with-unnamed-module:
+
+-init-macrodef-java-without-module:
+
+-init-macrodef-java:
+
+-init-presetdef-jar:
+
+-init-ap-cmdline-supported:
+
+-init-ap-cmdline:
+
+init:
+
+-deps-jar-init:
+
+deps-jar:
+
+-warn-already-built-jar:
+     [echo] Cycle detected: TalleresEducativosT4 was already built
+[propertyfile] Updating property file: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/built-jar.properties
+
+-check-automatic-build:
+
+-clean-after-automatic-build:
+
+-verify-automatic-build:
+
+-pre-pre-compile:
+
+-pre-compile:
+
+-copy-persistence-xml:
+
+-compile-depend:
+
+-do-compile:
+
+-post-compile:
+
+compile:
+
+pruebas:
+    [mkdir] Created dir: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/test/classes
+    [javac] Compiling 7 source files to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/test/classes
+     [java] OK identidad y datos válidos
+     [java] OK DNI duplicado
+     [java] OK código duplicado
+     [java] OK DNI de ocho cifras
+     [java] OK edad fuera de rango
+     [java] OK actualización sin perder código
+     [java] OK catálogos con herencia de Persona
+     [java] OK DNI único entre roles
+     [java] OK fecha final anterior al inicio
+     [java] OK referencia a tema inexistente
+     [java] OK taller válido
+     [java] OK mismo título en otra hora
+     [java] OK horario cruzado del expositor
+     [java] OK inscripción y cupo
+     [java] OK inscripción duplicada
+     [java] OK nota requiere presencia
+     [java] OK nota fuera de 0 a 20
+     [java] OK nota válida y promedio
+     [java] OK no cambiar a ausente con nota
+     [java] OK integridad al eliminar
+     [java] OK persistencia después de reiniciar
+     [java] OK reporte CSV y ruta protegida
+     [java] OK importación atómica con error
+     [java] OK importación válida
+     [java] OK acceso local sin contraseña en texto
+     [java] RESULTADO: 25 escenarios conformes. Archivos temporales: /var/folders/04/s2_jt6m926v10tz04ymcq3sm0000gn/T/pruebas-talleres-t4-13276901484105111032
+     [java] OK RF01-1
+     [java] OK RF01-2
+     [java] OK RF02-1
+     [java] OK RF02-2
+     [java] OK RF03-1
+     [java] OK RF03-2
+     [java] OK RF04-1
+     [java] OK RF04-2
+     [java] OK RF05-1
+     [java] OK RF05-2
+     [java] OK RF06-1
+     [java] OK RF06-2
+     [java] OK RF07-1
+     [java] OK RF07-2
+     [java] OK RF08-1
+     [java] OK RF08-2
+     [java] OK RF09-1
+     [java] OK RF09-2
+     [java] OK RF10-1
+     [java] OK RF10-2
+     [java] OK RF11-1
+     [java] OK RF11-2
+     [java] OK RF12-1
+     [java] OK RF12-2
+     [java] OK RF13-1
+     [java] OK RF13-2
+     [java] OK RF14-1
+     [java] OK RF14-2
+     [java] OK RF15-1
+     [java] OK RF15-2
+     [java] OK RF16-1
+     [java] OK RF16-2
+     [java] OK RF17-1
+     [java] OK RF17-2
+     [java] OK RF18-1
+     [java] OK RF18-2
+     [java] OK RF19-1
+     [java] OK RF19-2
+     [java] OK RF20-1
+     [java] OK RF20-2
+     [java] OK RF21-1
+     [java] OK RF21-2
+     [java] OK RF22-1
+     [java] OK RF22-2
+     [java] OK RF23-1
+     [java] OK RF23-2
+     [java] OK RF24-1
+     [java] OK RF24-2
+     [java] OK RF25-1
+     [java] OK RF25-2
+     [java] OK RF26-1
+     [java] OK RF26-2
+     [java] OK RF27-1
+     [java] OK RF27-2
+     [java] OK RF28-1
+     [java] OK RF28-2
+     [java] OK RF29-1
+     [java] OK RF29-2
+     [java] OK RF30-1
+     [java] OK RF30-2
+     [java] RESULTADO: 60 escenarios de aceptación conformes (RF01-RF30).
+     [java] OK RF31-1
+     [java] OK RF31-2
+     [java] OK RF32-1
+     [java] OK RF32-2
+     [java] OK RF33-1
+     [java] OK RF33-2
+     [java] OK RF34-1
+     [java] OK RF34-2
+     [java] OK RF35-1
+     [java] OK RF35-2
+     [java] OK RF36-1
+     [java] OK RF36-2
+     [java] OK RF37-1
+     [java] OK RF37-2
+     [java] OK RF38-1
+     [java] OK RF38-2
+     [java] OK RF39-1
+     [java] OK RF39-2
+     [java] OK RF40-1
+     [java] OK RF40-2
+     [java] OK EXT01 Alternativas válidas
+     [java] OK EXT02 Pregunta no asignada
+     [java] OK EXT03 Evitar duplicados
+     [java] OK EXT04 Promedio sin mezclar pendientes
+     [java] OK EXT05 Pregunta respondida no editable
+     [java] OK EXT06 Escala de satisfacción
+     [java] OK EXT07 Quitar nota para corregir asistencia
+     [java] OK EXT08 Recuperar actividades de base de datos
+     [java] OK EXT09 Quitar valoración permite corregir asistencia
+     [java] OK EXT10 Cancelar limpia respuestas y satisfacción
+     [java] OK EXT11 Eliminar taller limpia recursos
+     [java] RESULTADO: 31 escenarios de extensión conformes (RF31-RF40 y reglas relacionadas).
+     [java] RESULTADO: 5 fechas reales y límites conformes.
+     [java] RESULTADO: 4 rutas protegidas de exportación conformes.
+     [java] Respaldo restaurado y leído correctamente
+     [java] RESULTADO JDBC EF: 12 comprobaciones conformes (CRUD, JOIN, filtro, parámetros, rollback, FK y restauración).
+
+BUILD SUCCESSFUL
+Total time: 35 seconds

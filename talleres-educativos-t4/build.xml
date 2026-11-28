@@ -17,23 +17,45 @@
             <classpath path="${javac.classpath}:${build.classes.dir}"/>
         </javac>
     </target>
+    <target name="-post-compile">
+        <copy file="src/talleres/esquema.sql" todir="${build.classes.dir}/talleres"/>
+    </target>
+    <target name="-post-jar">
+        <mkdir dir="${dist.dir}/lib"/>
+        <copy file="lib/h2-2.3.232.jar" todir="${dist.dir}/lib"/>
+    </target>
     <target name="pruebas" depends="compile" description="Compila y ejecuta las pruebas de negocio">
         <mkdir dir="${build.test.classes.dir}"/>
         <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}"
                encoding="UTF-8" release="17" includeantruntime="false">
-            <classpath><pathelement location="${build.classes.dir}"/></classpath>
+            <classpath path="${javac.classpath}:${build.classes.dir}"/>
         </javac>
         <java classname="talleres.PruebasT4" fork="true" failonerror="true">
             <classpath>
                 <pathelement location="${build.classes.dir}"/>
+                <pathelement location="lib/h2-2.3.232.jar"/>
                 <pathelement location="${build.test.classes.dir}"/>
             </classpath>
         </java>
         <java classname="talleres.PruebasAceptacionT4" fork="true" failonerror="true">
             <classpath>
                 <pathelement location="${build.classes.dir}"/>
+                <pathelement location="lib/h2-2.3.232.jar"/>
                 <pathelement location="${build.test.classes.dir}"/>
             </classpath>
+        </java>
+        <java classname="talleres.PruebasExtensionEF" fork="true" failonerror="true">
+            <classpath path="${javac.classpath}:${build.classes.dir}:${build.test.classes.dir}"/>
+        </java>
+        <java classname="talleres.PruebasFormatoEF" fork="true" failonerror="true">
+            <jvmarg value="-Djava.awt.headless=true"/>
+            <classpath path="${javac.classpath}:${build.classes.dir}:${build.test.classes.dir}"/>
+        </java>
+        <java classname="talleres.PruebasSalidaEF" fork="true" failonerror="true">
+            <classpath path="${javac.classpath}:${build.classes.dir}:${build.test.classes.dir}"/>
+        </java>
+        <java classname="talleres.PruebasJdbcEF" fork="true" failonerror="true">
+            <classpath path="${javac.classpath}:${build.classes.dir}:${build.test.classes.dir}"/>
         </java>
     </target>
 </project>

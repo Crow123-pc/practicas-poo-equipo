@@ -4,6 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -16,8 +18,9 @@ public final class VistaPrincipal extends JFrame {
     public VistaPrincipal(ServicioTalleres servicio) {
         super("Gestión de talleres educativos | I. E. Toribio Casanova");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(1100, 720));
-        setSize(1320, 820);
+        Rectangle pantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setMinimumSize(new Dimension(Math.min(1050, pantalla.width), Math.min(680, pantalla.height)));
+        setSize(Math.min(1320, pantalla.width), Math.min(820, pantalla.height));
         setLocationRelativeTo(null);
 
         JLabel estado = new JLabel("Listo. Los cambios válidos se guardan automáticamente.");
@@ -41,7 +44,7 @@ public final class VistaPrincipal extends JFrame {
         cerrar.addActionListener(evento -> {
             dispose();
             new AccesoSwing(new Credenciales(java.nio.file.Path.of("datos/acceso.txt")),
-                    java.nio.file.Path.of("datos/sistema_t4.csv")).setVisible(true);
+                    java.nio.file.Path.of("datos/sistema_ef")).setVisible(true);
         });
         cabecera.add(cerrar, BorderLayout.EAST);
         add(cabecera, BorderLayout.NORTH);

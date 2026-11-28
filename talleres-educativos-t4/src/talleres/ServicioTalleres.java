@@ -15,11 +15,11 @@ import java.util.function.Consumer;
 
 /** Casos de uso y reglas de negocio. Ninguna ventana modifica directamente las colecciones. */
 public final class ServicioTalleres {
-    private final RepositorioCsv repositorio;
+    private final RepositorioJdbc repositorio;
     private EstadoDatos estado;
 
     public ServicioTalleres(Path archivo) throws IOException {
-        repositorio = new RepositorioCsv(archivo);
+        repositorio = new RepositorioJdbc(archivo);
         estado = repositorio.cargar();
         try { validarEstado(estado); }
         catch (IllegalArgumentException error) {
@@ -75,6 +75,28 @@ public final class ServicioTalleres {
             if (!e.talleres.containsKey(i.tallerCodigo()) || !e.participantes.containsKey(i.participanteCodigo()))
                 throw new IllegalArgumentException("Inscripción con referencia inexistente");
         }
+        validarActividades(e);
+    }
+
+    private static void validarActividades(EstadoDatos e) {
+        for (Agenda a : e.agendas.values())
+            if (!e.talleres.containsKey(a.tallerCodigo())) throw new IllegalArgumentException("Agenda sin taller");
+        for (Material m : e.materiales.values())
+            if (!e.talleres.containsKey(m.tallerCodigo())) throw new IllegalArgumentException("Material sin taller");
+        for (PreguntaTaller v : e.preguntasTaller.values())
+            if (!e.talleres.containsKey(v.tallerCodigo()) || !e.preguntas.containsKey(v.preguntaCodigo()))
+                throw new IllegalArgumentException("Asignación de pregunta con referencia inexistente");
+        for (Respuesta r : e.respuestas.values()) {
+            if (!e.inscripciones.containsKey(EstadoDatos.claveInscripcion(r.tallerCodigo(), r.participanteCodigo())))
+                throw new IllegalArgumentException("Respuesta sin inscripción");
+            if (!e.preguntasTaller.containsKey(EstadoDatos.clavePregunta(r.tallerCodigo(), r.preguntaCodigo())))
+                throw new IllegalArgumentException("Respuesta sin pregunta asignada");
+        }
+        for (Satisfaccion v : e.satisfacciones.values()) {
+            Inscripcion i = e.inscripciones.get(EstadoDatos.claveInscripcion(v.tallerCodigo(), v.participanteCodigo()));
+            if (i == null || i.asistencia() != Inscripcion.Asistencia.PRESENTE)
+                throw new IllegalArgumentException("La satisfacción requiere una inscripción PRESENTE");
+        }
     }
 
     // Participantes: nombres iguales son válidos; código y DNI identifican a cada persona.
@@ -110,9 +132,9 @@ public final class ServicioTalleres {
             e.participantes.remove(id);
         });
     }
-    public List<Participante> filtrarParticipantesPorGrado(String grado) {
+    public List<Participante> filtrarParticipantesPorGrado(String grado) throws IOException {
         String valor = Validador.texto(grado, "Grado", 60);
-        return estado.participantes.values().stream().filter(p -> p.grado().equalsIgnoreCase(valor)).toList();
+        return repositorio.participantesPorGrado(valor);
     }
     public List<Participante> participantesOrdenadosPorNombre() {
         Collator orden = Collator.getInstance(Locale.forLanguageTag("es-PE"));
@@ -180,6 +202,9 @@ public final class ServicioTalleres {
         cambiar(e -> {
             if (e.inscripciones.values().stream().anyMatch(i -> i.tallerCodigo().equals(id)))
                 throw new IllegalArgumentException("Cancele las inscripciones antes de eliminar el taller");
+            e.agendas.values().removeIf(a -> a.tallerCodigo().equals(id));
+            e.materiales.values().removeIf(m -> m.tallerCodigo().equals(id));
+            e.preguntasTaller.values().removeIf(v -> v.tallerCodigo().equals(id));
             e.talleres.remove(id);
         });
     }
@@ -212,6 +237,10 @@ public final class ServicioTalleres {
         String id = buscarTaller(taller).codigo();
         return estado.inscripciones.values().stream().filter(i -> i.tallerCodigo().equals(id)).toList();
     }
+    /** Consulta relacional usada por el botón Consultar con SQL de la interfaz. */
+    public List<RepositorioJdbc.ResultadoTaller> consultarResultadosSql(String taller) throws IOException {
+        return repositorio.resultadosTaller(buscarTaller(taller).codigo());
+    }
     private Inscripcion buscarInscripcion(String taller, String participante) {
         String clave = EstadoDatos.claveInscripcion(Validador.codigo(taller), Validador.codigo(participante));
         Inscripcion i = estado.inscripciones.get(clave);
@@ -220,7 +249,12 @@ public final class ServicioTalleres {
     }
     public void cancelarInscripcion(String taller, String participante) throws IOException {
         Inscripcion i = buscarInscripcion(taller, participante);
-        cambiar(e -> e.inscripciones.remove(EstadoDatos.claveInscripcion(i.tallerCodigo(), i.participanteCodigo())));
+        cambiar(e -> {
+            String clave = EstadoDatos.claveInscripcion(i.tallerCodigo(), i.participanteCodigo());
+            e.respuestas.values().removeIf(r -> r.tallerCodigo().equals(i.tallerCodigo()) && r.participanteCodigo().equals(i.participanteCodigo()));
+            e.satisfacciones.remove(clave);
+            e.inscripciones.remove(clave);
+        });
     }
     public void registrarAsistencia(String taller, String participante, Inscripcion.Asistencia asistencia) throws IOException {
         Inscripcion i = buscarInscripcion(taller, participante);
@@ -231,6 +265,11 @@ public final class ServicioTalleres {
         Inscripcion i = buscarInscripcion(taller, participante);
         Inscripcion cambio = new Inscripcion(i.tallerCodigo(), i.participanteCodigo(), i.asistencia(), nota);
         cambiar(e -> e.inscripciones.put(EstadoDatos.claveInscripcion(i.tallerCodigo(), i.participanteCodigo()), cambio));
+    }
+    public void quitarEvaluacion(String taller, String participante) throws IOException {
+        Inscripcion i = buscarInscripcion(taller, participante);
+        Inscripcion sinNota = new Inscripcion(i.tallerCodigo(), i.participanteCodigo(), i.asistencia(), null);
+        cambiar(e -> e.inscripciones.put(EstadoDatos.claveInscripcion(i.tallerCodigo(), i.participanteCodigo()), sinNota));
     }
     public record Historial(Taller taller, Inscripcion.Asistencia asistencia, Integer nota) { }
     public List<Historial> historialParticipante(String codigo) {
@@ -252,6 +291,133 @@ public final class ServicioTalleres {
     }
     public OptionalDouble promedioEvaluacion(String codigo) {
         return listarInscritos(codigo).stream().filter(i -> i.nota() != null).mapToInt(Inscripcion::nota).average();
+    }
+
+    // Actividades: agenda y materiales pertenecen a una edición de taller.
+    public void registrarAgenda(String taller, List<String> actividades) throws IOException {
+        String id = buscarTaller(taller).codigo();
+        if (actividades == null || actividades.isEmpty()) throw new IllegalArgumentException("Ingrese al menos un punto de agenda");
+        List<Agenda> puntos = new ArrayList<>();
+        for (int n = 0; n < actividades.size(); n++) puntos.add(new Agenda(id, n + 1, actividades.get(n)));
+        cambiar(e -> {
+            e.agendas.values().removeIf(a -> a.tallerCodigo().equals(id));
+            for (Agenda a : puntos) e.agendas.put(id + ":" + a.orden(), a);
+        });
+    }
+    public List<Agenda> consultarAgenda(String taller) {
+        String id = buscarTaller(taller).codigo();
+        return estado.agendas.values().stream().filter(a -> a.tallerCodigo().equals(id))
+                .sorted(java.util.Comparator.comparingInt(Agenda::orden)).toList();
+    }
+    public void registrarMaterial(String codigo, String taller, String nombre, String recurso) throws IOException {
+        Material m = new Material(codigo, buscarTaller(taller).codigo(), nombre, recurso);
+        cambiar(e -> {
+            if (e.materiales.containsKey(m.codigo())) throw new IllegalArgumentException("Código de material duplicado");
+            e.materiales.put(m.codigo(), m);
+        });
+    }
+    public List<Material> consultarMateriales(String taller) {
+        String id = buscarTaller(taller).codigo();
+        return estado.materiales.values().stream().filter(m -> m.tallerCodigo().equals(id)).toList();
+    }
+    public void crearPregunta(String codigo, String enunciado, String a, String b, String c, int correcta) throws IOException {
+        Pregunta p = new Pregunta(codigo, enunciado, a, b, c, correcta);
+        cambiar(e -> {
+            if (e.preguntas.containsKey(p.codigo())) throw new IllegalArgumentException("Código de pregunta duplicado");
+            e.preguntas.put(p.codigo(), p);
+        });
+    }
+    public Pregunta buscarPregunta(String codigo) {
+        Pregunta p = estado.preguntas.get(Validador.codigo(codigo));
+        if (p == null) throw new IllegalArgumentException("Pregunta no encontrada");
+        return p;
+    }
+    public List<Pregunta> listarPreguntas() { return List.copyOf(estado.preguntas.values()); }
+    public void editarPregunta(String codigo, String enunciado, String a, String b, String c, int correcta) throws IOException {
+        String id = buscarPregunta(codigo).codigo();
+        Pregunta p = new Pregunta(id, enunciado, a, b, c, correcta);
+        cambiar(e -> {
+            if (e.respuestas.values().stream().anyMatch(r -> r.preguntaCodigo().equals(id)))
+                throw new IllegalArgumentException("No se puede editar una pregunta que ya tiene respuestas");
+            e.preguntas.put(id, p);
+        });
+    }
+    public void asociarPregunta(String taller, String pregunta) throws IOException {
+        PreguntaTaller v = new PreguntaTaller(buscarTaller(taller).codigo(), buscarPregunta(pregunta).codigo());
+        cambiar(e -> {
+            String clave = EstadoDatos.clavePregunta(v.tallerCodigo(), v.preguntaCodigo());
+            if (e.preguntasTaller.containsKey(clave)) throw new IllegalArgumentException("Pregunta ya asignada al taller");
+            e.preguntasTaller.put(clave, v);
+        });
+    }
+    public List<Pregunta> preguntasDelTaller(String taller) {
+        String id = buscarTaller(taller).codigo();
+        return estado.preguntasTaller.values().stream().filter(v -> v.tallerCodigo().equals(id))
+                .map(v -> estado.preguntas.get(v.preguntaCodigo())).toList();
+    }
+    public void registrarRespuesta(String taller, String participante, String pregunta, int alternativa) throws IOException {
+        Inscripcion i = buscarInscripcion(taller, participante);
+        Pregunta p = buscarPregunta(pregunta);
+        Respuesta r = new Respuesta(i.tallerCodigo(), i.participanteCodigo(), p.codigo(), alternativa);
+        cambiar(e -> {
+            if (!e.preguntasTaller.containsKey(EstadoDatos.clavePregunta(r.tallerCodigo(), r.preguntaCodigo())))
+                throw new IllegalArgumentException("La pregunta no está asignada al taller");
+            e.respuestas.put(EstadoDatos.claveRespuesta(r.tallerCodigo(), r.participanteCodigo(), r.preguntaCodigo()), r);
+        });
+    }
+    public List<Respuesta> consultarRespuestas(String taller, String participante) {
+        Inscripcion i = buscarInscripcion(taller, participante);
+        return estado.respuestas.values().stream().filter(r -> r.tallerCodigo().equals(i.tallerCodigo())
+                && r.participanteCodigo().equals(i.participanteCodigo())).toList();
+    }
+    public record Autoevaluacion(int aciertos, int total, double nota) { }
+    public Autoevaluacion calcularAutoevaluacion(String taller, String participante) {
+        Inscripcion i = buscarInscripcion(taller, participante);
+        List<Pregunta> preguntas = preguntasDelTaller(i.tallerCodigo());
+        if (preguntas.isEmpty()) throw new IllegalArgumentException("El taller no tiene preguntas asignadas");
+        int aciertos = 0;
+        List<String> faltantes = new ArrayList<>();
+        for (Pregunta p : preguntas) {
+            Respuesta r = estado.respuestas.get(EstadoDatos.claveRespuesta(i.tallerCodigo(), i.participanteCodigo(), p.codigo()));
+            if (r == null) faltantes.add(p.codigo());
+            else if (r.alternativa() == p.correcta()) aciertos++;
+        }
+        if (!faltantes.isEmpty()) throw new IllegalArgumentException("Faltan respuestas: " + String.join(", ", faltantes));
+        return new Autoevaluacion(aciertos, preguntas.size(), Math.round(2000.0 * aciertos / preguntas.size()) / 100.0);
+    }
+    public void registrarSatisfaccion(String taller, String participante, int puntuacion, String comentario) throws IOException {
+        Inscripcion i = buscarInscripcion(taller, participante);
+        if (i.asistencia() != Inscripcion.Asistencia.PRESENTE)
+            throw new IllegalArgumentException("La satisfacción requiere asistencia PRESENTE");
+        Satisfaccion v = new Satisfaccion(i.tallerCodigo(), i.participanteCodigo(), puntuacion, comentario);
+        cambiar(e -> e.satisfacciones.put(EstadoDatos.claveInscripcion(v.tallerCodigo(), v.participanteCodigo()), v));
+    }
+    public void quitarSatisfaccion(String taller, String participante) throws IOException {
+        Inscripcion i = buscarInscripcion(taller, participante);
+        String clave = EstadoDatos.claveInscripcion(i.tallerCodigo(), i.participanteCodigo());
+        if (!estado.satisfacciones.containsKey(clave)) throw new IllegalArgumentException("No hay valoración registrada para esta inscripción");
+        cambiar(e -> e.satisfacciones.remove(clave));
+    }
+    public record ResumenSatisfaccion(int respuestas, double promedio) { }
+    public ResumenSatisfaccion consultarSatisfaccion(String taller) {
+        String id = buscarTaller(taller).codigo();
+        List<Satisfaccion> datos = estado.satisfacciones.values().stream().filter(v -> v.tallerCodigo().equals(id)).toList();
+        if (datos.isEmpty()) throw new IllegalArgumentException("Sin respuestas de satisfacción");
+        return new ResumenSatisfaccion(datos.size(), datos.stream().mapToInt(Satisfaccion::puntuacion).average().orElseThrow());
+    }
+    public Path generarConstancia(String taller, String participante, Path destino) throws IOException {
+        Inscripcion i = buscarInscripcion(taller, participante);
+        if (i.asistencia() != Inscripcion.Asistencia.PRESENTE)
+            throw new IllegalArgumentException("La constancia requiere asistencia PRESENTE");
+        Taller t = buscarTaller(i.tallerCodigo());
+        Participante p = buscarParticipante(i.participanteCodigo());
+        Path salida = destinoDocumento(destino);
+        ArchivoCsv.guardar(salida, List.of("CONSTANCIA DE PARTICIPACIÓN", "Documento generado por un prototipo académico",
+                "Participante: " + p.nombreCompleto(), "Código: " + p.codigo(),
+                "Taller: " + t.titulo() + " (" + t.codigo() + ")", "Descripción: " + t.descripcion(),
+                "Inicio: " + t.horario().inicio(), "Fin: " + t.horario().fin(),
+                "Estado registrado: PRESENTE", "Fecha de emisión: " + java.time.LocalDate.now()));
+        return salida;
     }
 
     // Archivos: importación completa o ninguna; exportación a una ruta distinta de los datos.
@@ -282,10 +448,7 @@ public final class ServicioTalleres {
     }
     public Path exportarReporte(String codigo, Path destino) throws IOException {
         Taller t = buscarTaller(codigo);
-        Path salida = destino.toAbsolutePath().normalize();
-        if (salida.equals(repositorio.archivo()) || (Files.exists(salida) && Files.exists(repositorio.archivo())
-                && Files.isSameFile(salida, repositorio.archivo())))
-            throw new IllegalArgumentException("El reporte debe guardarse en otro archivo");
+        Path salida = destinoDocumento(destino);
         List<String> filas = new ArrayList<>();
         filas.add(ArchivoCsv.linea("taller", "titulo", "tema", "inicio", "fin", "codigo_participante",
                 "nombre", "apellido", "asistencia", "nota"));
@@ -302,5 +465,20 @@ public final class ServicioTalleres {
     }
     private static String seguro(String valor) {
         return "=+-@".indexOf(valor.charAt(0)) >= 0 ? "'" + valor : valor;
+    }
+
+    /** Un documento exportado nunca debe reemplazar la base ni su configuración de acceso. */
+    private Path destinoDocumento(Path destino) throws IOException {
+        if (destino == null) throw new IllegalArgumentException("Seleccione una ruta de destino");
+        Path salida = destino.toAbsolutePath().normalize();
+        Path base = repositorio.archivo().toAbsolutePath().normalize();
+        List<Path> protegidos = List.of(base, Path.of(base + ".mv.db"), Path.of(base + ".trace.db"),
+                Path.of(base + ".lock.db"), Path.of(base + ".temp.db"), base.resolveSibling("acceso.txt"));
+        for (Path protegido : protegidos) {
+            if (salida.equals(protegido) || Files.exists(salida) && Files.exists(protegido)
+                    && Files.isSameFile(salida, protegido))
+                throw new IllegalArgumentException("El documento debe guardarse fuera de los archivos del sistema");
+        }
+        return salida;
     }
 }

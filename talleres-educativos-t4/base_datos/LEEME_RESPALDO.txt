@@ -1,0 +1,26 @@
+BASE DE DATOS DE DEMOSTRACIÓN EF
+
+01_crear_esquema.sql: DDL legible del esquema real. La aplicación incorpora una copia
+idéntica en src/talleres/esquema.sql y la ejecuta al abrir una base nueva.
+02_consultas_demostracion.sql: filtro y JOIN para la sustentación.
+respaldo_demo.sql: respaldo lógico real generado con SCRIPT TO de H2.
+respaldo_demo.zip: respaldo físico real generado con BACKUP TO de H2.
+
+Todos los datos son ficticios de prueba. Se incluyen participantes, docente,
+expositor, tema, taller, inscripciones, agenda, material, pregunta, respuestas y
+satisfacción. El respaldo fue restaurado y leído en una base nueva temporal.
+
+Restauración recomendada (Linux/macOS, desde la carpeta del proyecto):
+java -cp "dist/talleres-educativos-t4.jar:lib/h2-2.3.232.jar" talleres.GestionBaseDatos restaurar datos/sistema_ef base_datos/respaldo_demo.sql
+En Windows sustituir ':' del classpath por ';'. La ruta datos/sistema_ef.mv.db
+NO debe existir previamente. No se sobrescribe una base en uso.
+
+Crear una base vacía:
+java -cp "dist/talleres-educativos-t4.jar:lib/h2-2.3.232.jar" talleres.GestionBaseDatos crear datos/sistema_ef
+
+Crear un respaldo nuevo:
+java -cp "dist/talleres-educativos-t4.jar:lib/h2-2.3.232.jar" talleres.GestionBaseDatos respaldo datos/sistema_ef reportes/respaldo.sql reportes/respaldo.zip
+
+El usuario de H2 es sa y su contraseña de base local está vacía. La contraseña
+que se configura en la ventana de acceso pertenece a la aplicación y no cifra
+el archivo H2. Mantener el equipo y sus archivos bajo control del coordinador.

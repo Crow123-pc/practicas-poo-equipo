@@ -8,7 +8,7 @@
     "razon": "identificar a cada asistente sin confundir nombres iguales",
     "metodo": "registrarParticipante",
     "implementado": true,
-    "entrada": "P001, Ana Pérez, 12345678, 16, 5to",
+    "entrada": "P1, Ana Pérez, 12345678, 16, 5to",
     "escenario": "Código o DNI repetido",
     "rechazo": "El sistema rechaza códigos y DNI repetidos; los nombres iguales sí son válidos.",
     "exito": "El participante aparece con nombre, apellido, DNI, edad y grado."
@@ -25,7 +25,7 @@
     "entrada": "Un participante registrado",
     "escenario": "Lista vacía",
     "rechazo": "El sistema devuelve una lista vacía; la tabla no muestra filas.",
-    "exito": "El sistema devuelve código, nombre, apellido, DNI, edad y grado de cada participante."
+    "exito": "La consulta devuelve todos los datos de cada participante registrado."
   },
   {
     "id": "RF03",
@@ -36,10 +36,10 @@
     "razon": "ubicar sus datos sin recorrer todo el registro",
     "metodo": "buscarParticipante",
     "implementado": true,
-    "entrada": "Código P001 existente",
+    "entrada": "Código P1 existente",
     "escenario": "Código inexistente",
     "rechazo": "El sistema informa Participante no encontrado.",
-    "exito": "El sistema devuelve los datos de P001 y normaliza el código de búsqueda a mayúsculas."
+    "exito": "El sistema devuelve los datos de P1 y normaliza el código de búsqueda a mayúsculas."
   },
   {
     "id": "RF04",
@@ -50,10 +50,10 @@
     "razon": "corregir sus datos conservando el código",
     "metodo": "actualizarParticipante",
     "implementado": true,
-    "entrada": "P001 y datos actualizados",
+    "entrada": "P1, Ana María López, DNI 99999999, edad 18, grado 6to",
     "escenario": "DNI ya usado por otra persona",
     "rechazo": "La actualización se rechaza y conserva el registro anterior.",
-    "exito": "El sistema conserva el código P001 y guarda nombre, apellido, DNI, edad y grado nuevos."
+    "exito": "El sistema conserva el código P1 y guarda nombre, apellido, DNI, edad y grado nuevos."
   },
   {
     "id": "RF05",
@@ -64,10 +64,10 @@
     "razon": "retirar registros que ya no se utilizarán",
     "metodo": "eliminarParticipante",
     "implementado": true,
-    "entrada": "P001 sin inscripciones",
+    "entrada": "P1 sin inscripciones",
     "escenario": "Participante inscrito",
     "rechazo": "El sistema solicita cancelar sus inscripciones y conserva el participante.",
-    "exito": "El sistema elimina P001 y deja de incluirlo en el listado."
+    "exito": "El sistema elimina P1 y deja de incluirlo en el listado."
   },
   {
     "id": "RF06",
@@ -78,9 +78,9 @@
     "razon": "programar actividades educativas de cualquier tema",
     "metodo": "crearTaller",
     "implementado": true,
-    "entrada": "T001, tema M001, docente D001, expositor E001, inicio 09:00, fin 10:00",
-    "escenario": "Fin anterior al inicio o expositor ocupado",
-    "rechazo": "El sistema rechaza el horario inválido o cruzado y no guarda el taller.",
+    "entrada": "T1, tema M1, docente D1, expositor E1, inicio 09:00, fin 10:00",
+    "escenario": "Fin anterior al inicio",
+    "rechazo": "Se rechaza el horario invertido y no se guarda el taller.",
     "exito": "El taller se guarda con código, título, descripción, tema, responsables, horario y cupo."
   },
   {
@@ -95,7 +95,7 @@
     "entrada": "Un taller registrado",
     "escenario": "Lista vacía",
     "rechazo": "El sistema devuelve una lista vacía; la tabla no muestra filas.",
-    "exito": "El sistema muestra código, título, tema, descripción, inicio, fin, cupo y responsables."
+    "exito": "La consulta devuelve título, descripción, horario, cupo y códigos de tema y responsables."
   },
   {
     "id": "RF08",
@@ -106,10 +106,10 @@
     "razon": "consultar una actividad específica",
     "metodo": "buscarTaller",
     "implementado": true,
-    "entrada": "Código T001 existente",
+    "entrada": "Código T1 existente",
     "escenario": "Código inexistente",
     "rechazo": "El sistema informa Taller no encontrado.",
-    "exito": "El sistema devuelve los datos de T001 y normaliza el código de búsqueda a mayúsculas."
+    "exito": "El sistema devuelve los datos de T1 y normaliza el código de búsqueda a mayúsculas."
   },
   {
     "id": "RF09",
@@ -120,10 +120,10 @@
     "razon": "mantener actualizada su planificación",
     "metodo": "actualizarTaller",
     "implementado": true,
-    "entrada": "T001, título y descripción nuevos, horario válido y cupo 3",
-    "escenario": "Cupo inferior a inscritos o horario cruzado",
+    "entrada": "T1, título y descripción nuevos, horario válido y cupo 3",
+    "escenario": "Cupo inferior al número de inscritos",
     "rechazo": "El sistema conserva el taller anterior y explica la regla incumplida.",
-    "exito": "El sistema conserva T001 y guarda los nuevos datos y horario del taller."
+    "exito": "El sistema conserva T1 y guarda los nuevos datos y horario del taller."
   },
   {
     "id": "RF10",
@@ -134,10 +134,10 @@
     "razon": "relacionar cada asistente con su actividad",
     "metodo": "inscribir",
     "implementado": true,
-    "entrada": "T001 y P001 existentes, con cupo",
+    "entrada": "T1 y P1 existentes, con cupo",
     "escenario": "Inscripción duplicada",
     "rechazo": "El sistema rechaza la segunda inscripción y conserva una sola relación.",
-    "exito": "El sistema crea una única inscripción de P001 en T001 con asistencia PENDIENTE y nota sin registrar."
+    "exito": "El sistema crea una única inscripción de P1 en T1 con asistencia PENDIENTE y nota sin registrar."
   },
   {
     "id": "RF11",
@@ -148,10 +148,10 @@
     "razon": "preparar el control de participación",
     "metodo": "listarInscritos",
     "implementado": true,
-    "entrada": "T001 con P001 inscrito",
+    "entrada": "T1 con P1 inscrito",
     "escenario": "Taller sin inscritos",
     "rechazo": "El sistema devuelve una lista vacía para el taller existente.",
-    "exito": "El sistema muestra P001, su estado de asistencia y su nota pendiente o registrada."
+    "exito": "El sistema muestra P1, su estado de asistencia y su nota pendiente o registrada."
   },
   {
     "id": "RF12",
@@ -162,10 +162,10 @@
     "razon": "liberar un cupo cuando corresponda",
     "metodo": "cancelarInscripcion",
     "implementado": true,
-    "entrada": "T001 con P001 inscrito",
+    "entrada": "T1 con P1 inscrito",
     "escenario": "Inscripción inexistente",
     "rechazo": "El sistema informa Inscripción no encontrada y conserva las demás relaciones.",
-    "exito": "El sistema elimina la relación T001-P001 y libera el cupo correspondiente."
+    "exito": "El sistema elimina la relación T1-P1 y libera el cupo correspondiente."
   },
   {
     "id": "RF13",
@@ -190,9 +190,9 @@
     "razon": "conservar el resultado de una evaluación",
     "metodo": "registrarEvaluacion",
     "implementado": true,
-    "entrada": "Inscripción PRESENTE y nota 18",
-    "escenario": "Nota fuera de 0 a 20 o asistencia no PRESENTE",
-    "rechazo": "El sistema rechaza la nota inválida o la evaluación sin asistencia PRESENTE.",
+    "entrada": "Inscripción PRESENTE y nota 20",
+    "escenario": "Nota 21 fuera de rango",
+    "rechazo": "La nota 21 se rechaza y la evaluación continúa sin registrar.",
     "exito": "La nota entre 0 y 20 se guarda en la inscripción del taller."
   },
   {
@@ -204,9 +204,9 @@
     "razon": "consultar y compartir el resultado de una actividad",
     "metodo": "exportarReporte",
     "implementado": true,
-    "entrada": "T001 con una inscripción y una ruta válida",
-    "escenario": "Taller inexistente",
-    "rechazo": "El sistema rechaza la exportación y no crea el archivo solicitado.",
+    "entrada": "T1 con una inscripción y una ruta válida",
+    "escenario": "Ruta de destino igual al archivo del sistema",
+    "rechazo": "Se rechaza la exportación a la ruta protegida y se conservan los datos.",
     "exito": "El sistema crea un CSV UTF-8 con cabecera y una fila que incluye taller, participante, asistencia y nota."
   },
   {
@@ -316,7 +316,7 @@
     "razon": "facilitar la búsqueda visual",
     "metodo": "participantesOrdenadosPorNombre",
     "implementado": true,
-    "entrada": "Tres nombres registrados fuera de orden",
+    "entrada": "Ana Pérez y Luis Díaz registrados fuera de orden",
     "escenario": "Nombres repetidos",
     "rechazo": "El sistema ordena por nombre y desempata por código.",
     "exito": "El sistema ordena por apellido, luego nombre y finalmente código."
@@ -344,8 +344,8 @@
     "razon": "identificar a quien dirige la actividad",
     "metodo": "asignarExpositor",
     "implementado": true,
-    "entrada": "Taller T001 y expositor E001",
-    "escenario": "Expositor inexistente o con horario cruzado",
+    "entrada": "Taller T1 y nuevo expositor E2",
+    "escenario": "Expositor inexistente",
     "rechazo": "La asignación se rechaza y se conserva el expositor anterior.",
     "exito": "El taller muestra el código del expositor válido."
   },
@@ -358,7 +358,7 @@
     "razon": "clasificar talleres",
     "metodo": "registrarTema",
     "implementado": true,
-    "entrada": "M001, Matemática, Razonamiento",
+    "entrada": "M1, Matemática, Razonamiento",
     "escenario": "Tema con nombre duplicado",
     "exito": "El tema aparece en el catálogo.",
     "rechazo": "Se rechaza el duplicado."
@@ -372,7 +372,7 @@
     "razon": "identificar al coordinador del taller",
     "metodo": "registrarDocente",
     "implementado": true,
-    "entrada": "D001, Luisa Gómez, DNI válido, Matemática",
+    "entrada": "D1, Rosa Gómez, DNI 11223344, Ciencias",
     "escenario": "DNI repetido",
     "exito": "El docente aparece en el catálogo.",
     "rechazo": "Se rechaza el DNI que ya pertenece a otra persona."
@@ -386,8 +386,8 @@
     "razon": "identificar a quien presenta el taller",
     "metodo": "registrarExpositor",
     "implementado": true,
-    "entrada": "E001, Carlos Ruiz, DNI válido, Didáctica",
-    "escenario": "Código o DNI repetido",
+    "entrada": "E1, Juan Ruiz, DNI 44332211, Didáctica",
+    "escenario": "DNI repetido",
     "exito": "El expositor aparece en el catálogo.",
     "rechazo": "Se rechaza el registro repetido."
   },
@@ -401,7 +401,7 @@
     "metodo": "Credenciales.crear",
     "implementado": true,
     "entrada": "Contraseña de ocho o más caracteres y confirmación",
-    "escenario": "Contraseñas distintas o demasiado cortas",
+    "escenario": "Contraseña demasiado corta",
     "exito": "Se guarda una derivación con sal, no la contraseña en texto.",
     "rechazo": "No se crea el acceso y se informa el error."
   },
@@ -416,7 +416,7 @@
     "implementado": true,
     "entrada": "Contraseña correcta",
     "escenario": "Contraseña incorrecta",
-    "exito": "La verificación acepta la contraseña correcta; AccesoSwing habilita la ventana de tres apartados.",
+    "exito": "La verificación devuelve verdadero para la contraseña correcta; el evento de acceso abre las tres áreas.",
     "rechazo": "La verificación rechaza la contraseña incorrecta; AccesoSwing conserva la pantalla de acceso."
   },
   {
@@ -426,8 +426,8 @@
     "rol": "coordinador del taller",
     "accion": "añadir puntos de agenda a un taller",
     "razon": "organizar la secuencia de actividades",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "registrarAgenda",
+    "implementado": true,
     "entrada": "Taller y puntos de agenda válidos",
     "escenario": "Agenda vacía",
     "exito": "La agenda aparece al consultar el taller.",
@@ -440,8 +440,8 @@
     "rol": "coordinador del taller",
     "accion": "añadir un material educativo a un taller",
     "razon": "preparar recursos de aprendizaje",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "registrarMaterial",
+    "implementado": true,
     "entrada": "Taller y material válidos",
     "escenario": "Material sin nombre",
     "exito": "El material se vincula al taller.",
@@ -454,12 +454,12 @@
     "rol": "coordinador del taller",
     "accion": "listar materiales de un taller",
     "razon": "preparar la sesión",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "consultarMateriales",
+    "implementado": true,
     "entrada": "Taller con materiales",
     "escenario": "Taller sin materiales",
     "exito": "Se muestran los materiales asociados.",
-    "rechazo": "Se indica que no hay materiales."
+    "rechazo": "La consulta devuelve una lista vacía cuando el taller no tiene materiales."
   },
   {
     "id": "RF34",
@@ -468,8 +468,8 @@
     "rol": "coordinador del taller",
     "accion": "registrar una pregunta de aprendizaje",
     "razon": "evaluar comprensión",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "crearPregunta",
+    "implementado": true,
     "entrada": "Pregunta con enunciado y alternativas",
     "escenario": "Pregunta vacía",
     "exito": "La pregunta queda disponible.",
@@ -482,8 +482,8 @@
     "rol": "coordinador del taller",
     "accion": "actualizar una pregunta existente",
     "razon": "corregir su contenido",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "editarPregunta",
+    "implementado": true,
     "entrada": "Pregunta existente y nuevo texto",
     "escenario": "Pregunta inexistente",
     "exito": "Se conserva la pregunta actualizada.",
@@ -496,8 +496,8 @@
     "rol": "coordinador del taller",
     "accion": "vincular una pregunta a un taller",
     "razon": "preparar una evaluación específica",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "asociarPregunta",
+    "implementado": true,
     "entrada": "Pregunta y taller existentes",
     "escenario": "Pregunta inexistente",
     "exito": "La pregunta aparece en el taller.",
@@ -510,8 +510,8 @@
     "rol": "coordinador del taller",
     "accion": "guardar la respuesta de un participante",
     "razon": "documentar su evaluación",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "registrarRespuesta",
+    "implementado": true,
     "entrada": "Inscrito y pregunta asignada",
     "escenario": "Participante no inscrito",
     "exito": "La respuesta se conserva.",
@@ -524,8 +524,8 @@
     "rol": "coordinador del taller",
     "accion": "calcular aciertos de una evaluación",
     "razon": "obtener un resultado verificable",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "calcularAutoevaluacion",
+    "implementado": true,
     "entrada": "Respuestas completas",
     "escenario": "Respuestas faltantes",
     "exito": "Se muestra el puntaje calculado.",
@@ -538,8 +538,8 @@
     "rol": "coordinador del taller",
     "accion": "registrar y resumir satisfacción del taller",
     "razon": "mejorar futuras ediciones",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "registrarSatisfaccion / consultarSatisfaccion",
+    "implementado": true,
     "entrada": "Respuestas válidas de satisfacción",
     "escenario": "Sin respuestas",
     "exito": "Se muestra un resumen verificable.",
@@ -552,8 +552,8 @@
     "rol": "coordinador del taller",
     "accion": "generar constancia para quien asistió",
     "razon": "acreditar participación",
-    "metodo": "",
-    "implementado": false,
+    "metodo": "generarConstancia",
+    "implementado": true,
     "entrada": "Inscripción PRESENTE",
     "escenario": "Inscripción AUSENTE o PENDIENTE",
     "exito": "Se genera una constancia con taller, participante y fecha.",

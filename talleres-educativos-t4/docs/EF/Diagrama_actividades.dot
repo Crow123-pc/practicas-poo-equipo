@@ -1,0 +1,16 @@
+digraph Ext {
+ graph [rankdir=LR, bgcolor=white, pad=.3, label="Actividades educativas EF",labelloc=t,fontname="Helvetica-Bold",fontsize=20, nodesep=.4,ranksep=.6];
+ node [shape=record,style="rounded,filled",fillcolor="#f1f6fa",fontname=Helvetica,fontsize=11,color="#34566f"];
+ edge [arrowhead=none,fontname=Helvetica,fontsize=9,color="#34566f"];
+ Taller [label="{Taller|codigo : String}"];Inscripcion [label="{Inscripcion|tallerCodigo\lparticipanteCodigo\l}"];
+ Agenda[label="{Agenda|tallerCodigo : String\lorden : int (1 a 100)\lactividad : String\l}"];
+ Material[label="{Material|codigo : String\ltallerCodigo : String\lnombre : String\lrecurso : String\l}"];
+ Pregunta[label="{Pregunta|codigo : String\lenunciado : String\lopcionA, opcionB, opcionC : String\lcorrecta : int (1 a 3)\l}"];
+ PreguntaTaller[label="{PreguntaTaller|tallerCodigo : String\lpreguntaCodigo : String\l}"];
+ Respuesta[label="{Respuesta|tallerCodigo : String\lparticipanteCodigo : String\lpreguntaCodigo : String\lalternativa : int (1 a 3)\l}"];
+ Satisfaccion[label="{Satisfaccion|tallerCodigo : String\lparticipanteCodigo : String\lpuntuacion : int (1 a 5)\lcomentario : String\l}"];
+ Agenda -> Taller [taillabel="0..*",headlabel="1"];Material -> Taller [taillabel="0..*",headlabel="1"];
+ PreguntaTaller -> Taller [taillabel="0..*",headlabel="1"];PreguntaTaller -> Pregunta [taillabel="0..*",headlabel="1"];
+ Respuesta -> Inscripcion [taillabel="0..*",headlabel="1"];Respuesta -> PreguntaTaller [taillabel="0..*",headlabel="1"];
+ Satisfaccion -> Inscripcion [taillabel="0..1",headlabel="1"];
+ }

@@ -30,6 +30,9 @@ final class PanelInscripciones extends JPanel {
             int fila = tabla.convertRowIndexToModel(tabla.getSelectedRow());
             taller.setText((String) modelo.getValueAt(fila, 0));
             participante.setText((String) modelo.getValueAt(fila, 1));
+            asistencia.setSelectedItem(modelo.getValueAt(fila, 3));
+            Object valorNota = modelo.getValueAt(fila, 4);
+            nota.setText(valorNota instanceof Number ? valorNota.toString() : "");
         });
         JPanel botones = ComponentesUI.acciones();
         acciones.boton(botones, "Inscribir", () -> {
@@ -37,7 +40,16 @@ final class PanelInscripciones extends JPanel {
             mostrarInscritos();
         });
         acciones.boton(botones, "Listar inscritos", this::mostrarInscritos);
+        acciones.boton(botones, "Consultar con SQL", () -> {
+            ComponentesUI.limpiar(modelo);
+            for (RepositorioJdbc.ResultadoTaller r : servicio.consultarResultadosSql(ComponentesUI.texto(taller)))
+                modelo.addRow(new Object[]{r.tallerCodigo(), r.participanteCodigo(), r.nombreCompleto(),
+                        r.asistencia(), r.nota() == null ? "Pendiente" : r.nota()});
+        });
         acciones.boton(botones, "Cancelar inscripción", () -> {
+            ActividadesUI.confirmar(padre, "¿Cancelar la inscripción de " + ComponentesUI.texto(participante)
+                    + " en " + ComponentesUI.texto(taller) + "?\nSe eliminarán su asistencia, nota, respuestas y valoración de este taller.",
+                    "Confirmar cancelación");
             servicio.cancelarInscripcion(ComponentesUI.texto(taller), ComponentesUI.texto(participante));
             mostrarInscritos();
         });
@@ -81,6 +93,19 @@ final class PanelInscripciones extends JPanel {
             servicio.exportarReporte(ComponentesUI.texto(taller), destino);
             JOptionPane.showMessageDialog(padre, "Reporte guardado en " + destino.toAbsolutePath());
         });
+        acciones.boton(botones, "Quitar nota", () -> {
+            ActividadesUI.confirmar(padre, "¿Quitar la nota manual de esta inscripción?", "Confirmar corrección de nota");
+            servicio.quitarEvaluacion(ComponentesUI.texto(taller), ComponentesUI.texto(participante));
+            mostrarInscritos();
+        });
+        acciones.boton(botones, "Responder evaluación", () -> ResultadosUI.responder(padre, servicio,
+                ComponentesUI.texto(taller), ComponentesUI.texto(participante)));
+        acciones.boton(botones, "Calcular autoevaluación", () -> ResultadosUI.autoevaluacion(padre, servicio,
+                ComponentesUI.texto(taller), ComponentesUI.texto(participante)));
+        acciones.boton(botones, "Satisfacción", () -> ResultadosUI.satisfaccion(padre, servicio,
+                ComponentesUI.texto(taller), ComponentesUI.texto(participante)));
+        acciones.boton(botones, "Generar constancia", () -> ResultadosUI.constancia(padre, servicio,
+                ComponentesUI.texto(taller), ComponentesUI.texto(participante)));
         if (!servicio.listarTalleres().isEmpty()) {
             taller.setText(servicio.listarTalleres().get(0).codigo());
             mostrarInscritos();
