@@ -60,4 +60,4 @@ Los documentos T4 conservados en `docs/` son antecedentes. Para esta evaluación
 
 La portada usa la I. E. Toribio Casanova López, Cajamarca, como contexto de campo. Tiene un panel fotográfico, formulario de acceso y opción **Mostrar contraseña**. La foto está incluida en el JAR y se muestra sin conexión a Internet. La configuración inicial pide confirmar la clave; las aperturas posteriores solicitan solamente la contraseña.
 
-La fotografía referencial fue publicada por [Agencia Andina en 2015](https://andina.pe/agencia/noticia-cajamarca-investigan-a-autoridades-deficiencias-construccion-colegio-549617.aspx). Su procedencia se registra en `src/talleres/recursos/FUENTES.txt`. “TC” es un emblema tipográfico del proyecto. El programa es un prototipo académico y no se afirma una instalación real en la institución.
+La fotografía del colegio fue proporcionada por el usuario para esta portada. Su procedencia se registra en `src/talleres/recursos/FUENTES.txt`. “TC” es un emblema tipográfico del proyecto. El programa es un prototipo académico y no se afirma una instalación real en la institución.

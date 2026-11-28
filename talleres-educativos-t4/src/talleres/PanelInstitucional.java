@@ -13,7 +13,7 @@ final class PanelInstitucional extends JPanel {
     PanelInstitucional() {
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder(34, 36, 28, 36));
-        try (var recurso = getClass().getResourceAsStream("recursos/colegio-toribio-casanova.jpg")) {
+        try (var recurso = getClass().getResourceAsStream("recursos/colegio-toribio-casanova.png")) {
             if (recurso != null) fotografia = ImageIO.read(recurso);
         } catch (IOException error) {
             // El fondo de color permite ingresar incluso si una copia carece de la fotografía.
@@ -49,7 +49,7 @@ final class PanelInstitucional extends JPanel {
         acento.setAlignmentX(LEFT_ALIGNMENT);
         presentacion.add(acento);
         presentacion.add(Box.createVerticalStrut(22));
-        presentacion.add(texto("Fotografía referencial · Agencia Andina", 10, Font.PLAIN, new Color(198, 210, 224)));
+        presentacion.add(texto("Fotografía de la institución", 10, Font.PLAIN, new Color(198, 210, 224)));
         add(presentacion, BorderLayout.SOUTH);
     }
 
@@ -72,7 +72,9 @@ final class PanelInstitucional extends JPanel {
             double escala = Math.max((double) w / fotografia.getWidth(), (double) h / fotografia.getHeight());
             int ancho = (int) Math.ceil(fotografia.getWidth() * escala);
             int alto = (int) Math.ceil(fotografia.getHeight() * escala);
-            g.drawImage(fotografia, (w - ancho) / 2, (h - alto) / 2, ancho, alto, null);
+            // El encuadre prioriza la entrada del colegio, situada a la derecha.
+            int izquierda = (int) Math.round((w - ancho) * .85);
+            g.drawImage(fotografia, izquierda, (h - alto) / 2, ancho, alto, null);
         }
         g.setPaint(new LinearGradientPaint(0, 0, 0, h,
                 new float[]{0, .42f, 1}, new Color[]{new Color(13, 34, 57, 150),

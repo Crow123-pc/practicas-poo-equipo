@@ -7,6 +7,8 @@ versión actual. El funcionamiento académico descrito en el informe se conserva
 
 CAMBIOS
 - Foto referencial de la I. E. Toribio Casanova López, Cajamarca, integrada al JAR.
+- Se utiliza la fotografía de la fachada proporcionada por el usuario, con un
+  encuadre que prioriza la entrada del colegio.
 - Panel de identidad, tipografía más legible y combinación azul y dorado.
 - Formulario centrado para crear el acceso o ingresar con la clave existente.
 - Casilla Mostrar contraseña para ambos campos de la configuración inicial.
