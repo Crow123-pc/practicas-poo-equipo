@@ -2,6 +2,8 @@
 
 Versión nueva del proyecto de POO. La entrega T3 sigue en `bienestar-digital/`; este proyecto amplía el alcance a talleres educativos de distintos temas. La interfaz muestra la I. E. Toribio Casanova, institución de la actividad de campo. Las iniciales «TC» son un emblema neutro, no el logo oficial.
 
+Rama de entrega: https://github.com/Crow123-pc/practicas-poo-equipo/tree/codex/t4-proyecto-final/talleres-educativos-t4
+
 ## Archivos para la entrega
 
 - `docs/Informe_Proyecto_Final_T4.pdf`: informe listo para lectura. El `.docx` del mismo nombre es editable.
