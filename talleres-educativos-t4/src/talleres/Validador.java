@@ -36,6 +36,16 @@ public final class Validador {
         return limpio;
     }
 
+    /** Dato opcional: nueve dígitos; se admite +51, espacios y guiones al ingresarlo. */
+    public static String telefono(String valor) {
+        if (valor == null || valor.isBlank()) return "";
+        String limpio = valor.strip().replace(" ", "").replace("-", "");
+        if (limpio.startsWith("+51")) limpio = limpio.substring(3);
+        if (!limpio.matches("[0-9]{9}"))
+            throw new IllegalArgumentException("Teléfono: ingrese 9 dígitos o deje el campo vacío. Se admite el prefijo +51");
+        return limpio;
+    }
+
     public static int edad(int valor) {
         if (valor < 1 || valor > 120) throw new IllegalArgumentException("Edad fuera de rango (1 a 120)");
         return valor;

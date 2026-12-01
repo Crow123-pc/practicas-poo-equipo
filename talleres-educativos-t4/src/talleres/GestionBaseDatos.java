@@ -30,7 +30,7 @@ public final class GestionBaseDatos {
     }
     static EstadoDatos demostracion() {
         EstadoDatos e=new EstadoDatos();
-        e.participantes.put("P1",new Participante("P1","Ana","Pérez","10000001",16,"5to"));
+        e.participantes.put("P1",new Participante("P1","Ana","Pérez","10000001",16,"5to","987654321"));
         e.participantes.put("P2",new Participante("P2","Luis","Díaz","10000002",17,"5to"));
         e.docentes.put("D1",new Docente("D1","Rosa","López","20000001","Ciencias"));
         e.expositores.put("E1",new Expositor("E1","Juan","Ruiz","30000001","Educación"));

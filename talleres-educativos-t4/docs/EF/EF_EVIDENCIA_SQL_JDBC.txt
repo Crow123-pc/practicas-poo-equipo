@@ -1,9 +1,9 @@
-VERIFICACIÓN SQL JDBC EF — 28 de noviembre de 2026, hora de Lima
+VERIFICACIÓN SQL JDBC EF — 30 de noviembre de 2026, hora de Lima
 
 Comando: ant jar pruebas (JDK26 de NetBeans, compilación --release17, Ant1.10.17).
-Resultado: BUILD SUCCESSFUL. 137 casos/comprobaciones:
-25 integridad +60 RF01–RF30 +31 RF31–RF40 y extensión +5 fechas +4 rutas +12 JDBC.
-Archivo: docs/ejecucion_pruebas_ef.txt.
+Resultado: BUILD SUCCESSFUL. 150 casos/comprobaciones:
+25 integridad +60 RF01–RF30 +31 RF31–RF40 y extensión +5 fechas +4 rutas +12 JDBC +13 teléfono, migración y compatibilidad CSV.
+Archivo: docs/EF/ejecucion_pruebas_ef.txt.
 
 Las pruebas JDBC usan una base H2 real en carpeta temporal. Verifican:
 - alta y lectura de participantes, talleres y todos los registros extendidos;
@@ -18,8 +18,8 @@ Las pruebas JDBC usan una base H2 real en carpeta temporal. Verifican:
 - restauración del SQL en otra base nueva y recuperación de los resultados.
 
 PRUEBA ADICIONAL DE DISTRIBUCIÓN
-Se copió solamente dist/ a /private/tmp/ef-portable-dist y se ejecutó:
-java -cp /private/tmp/ef-portable-dist/talleres-educativos-t4.jar talleres.GestionBaseDatos crear /private/tmp/ef-portable-dist/datos/prueba
+Se copió solamente dist/ a /private/tmp/ef-portable-nov30/dist y se ejecutó:
+java -cp /private/tmp/ef-portable-nov30/dist/talleres-educativos-t4.jar talleres.GestionBaseDatos crear /private/tmp/ef-portable-nov30/dist/datos/prueba
 Resultado: base creada; controlador resuelto a través de Class-Path del manifiesto,
 sin classpath externo ni descarga. Esto comprueba cambio de ruta en este mismo
 Mac. No equivale a una prueba en otra computadora física ni a otro sistema operativo.
@@ -47,3 +47,10 @@ Fuente oficial Maven y licencia íntegra: lib/LEEME_H2.txt y lib/LICENSE_H2.txt.
 Referencias oficiales: https://h2database.com/html/tutorial.html
 https://h2database.com/html/features.html
 https://h2database.com/html/license.html
+
+ACTUALIZACIÓN DE INTERFAZ Y TELÉFONO
+La interfaz usa menú lateral y CardLayout. El teléfono es opcional, se valida
+en Validador y se conserva por JDBC. Se comprobó instalación sobre una tabla
+anterior, lectura tras reabrir, importación de seis y siete columnas, rechazo
+SQL de formato inválido y restauración del contacto. Los respaldos de la
+entrega se regeneraron con el nuevo esquema y fueron abiertos en bases nuevas.

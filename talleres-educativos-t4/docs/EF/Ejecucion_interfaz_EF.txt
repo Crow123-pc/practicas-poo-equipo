@@ -1,1 +1,3 @@
-GUI EF: creación de acceso e ingreso por botón, 3 pestañas, consulta JOIN y rechazo DNI capturados con datos ficticios.
+30 de noviembre de 2026. Recorrido Swing con datos ficticios.
+Resultado conforme: configuración de acceso; menú lateral de tres secciones; opción activa; conservación del formulario al navegar; consulta JOIN; rechazo de DNI y teléfono inválidos; registro del teléfono desde la interfaz y recuperación desde JDBC; alcance de la última acción al reducir la ventana a 1080 x 680.
+Capturas generadas en Capturas.

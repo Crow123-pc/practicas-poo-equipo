@@ -218,10 +218,11 @@ deps-jar:
 -compile-depend:
 
 -do-compile:
-    [javac] Compiling 33 source files to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/classes
+    [javac] Compiling 36 source files to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/classes
 
 -post-compile:
      [copy] Copying 1 file to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/classes/talleres
+     [copy] Copying 3 files to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/classes/talleres/recursos
 
 compile:
 
@@ -400,7 +401,7 @@ compile:
 
 pruebas:
     [mkdir] Created dir: /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/test/classes
-    [javac] Compiling 7 source files to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/test/classes
+    [javac] Compiling 8 source files to /Users/mario/Documents/ChatGPT/PROYECTO POO/practicas-poo-equipo/talleres-educativos-t4/build/test/classes
      [java] OK identidad y datos válidos
      [java] OK DNI duplicado
      [java] OK código duplicado
@@ -426,7 +427,7 @@ pruebas:
      [java] OK importación atómica con error
      [java] OK importación válida
      [java] OK acceso local sin contraseña en texto
-     [java] RESULTADO: 25 escenarios conformes. Archivos temporales: /var/folders/04/s2_jt6m926v10tz04ymcq3sm0000gn/T/pruebas-talleres-t4-13276901484105111032
+     [java] RESULTADO: 25 escenarios conformes. Archivos temporales: /var/folders/04/s2_jt6m926v10tz04ymcq3sm0000gn/T/pruebas-talleres-t4-6757434262781049820
      [java] OK RF01-1
      [java] OK RF01-2
      [java] OK RF02-1
@@ -524,6 +525,8 @@ pruebas:
      [java] RESULTADO: 4 rutas protegidas de exportación conformes.
      [java] Respaldo restaurado y leído correctamente
      [java] RESULTADO JDBC EF: 12 comprobaciones conformes (CRUD, JOIN, filtro, parámetros, rollback, FK y restauración).
+     [java] Respaldo restaurado y leído correctamente
+     [java] TELÉFONO EF: 13 comprobaciones conformes (migración, formato, persistencia, CSV, CHECK y respaldo).
 
 BUILD SUCCESSFUL
-Total time: 35 seconds
+Total time: 37 seconds

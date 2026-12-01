@@ -21,12 +21,7 @@ final class PanelInstitucional extends JPanel {
         }
 
         JPanel identidad = transparente(new BorderLayout(14, 0));
-        JLabel iniciales = new JLabel("TC", SwingConstants.CENTER);
-        iniciales.setFont(EstiloAcceso.fuente(Font.BOLD, 21));
-        iniciales.setForeground(EstiloAcceso.DORADO);
-        iniciales.setPreferredSize(new Dimension(54, 54));
-        iniciales.setBorder(BorderFactory.createLineBorder(new Color(218, 186, 121, 150), 1, true));
-        identidad.add(iniciales, BorderLayout.WEST);
+        identidad.add(EstiloUI.logo(58), BorderLayout.WEST);
         JPanel nombre = transparente(new GridLayout(2, 1, 0, 3));
         nombre.add(texto("INSTITUCIÓN EDUCATIVA", 10, Font.BOLD, new Color(226, 232, 240)));
         nombre.add(texto("Toribio Casanova López", 17, Font.BOLD, Color.WHITE));

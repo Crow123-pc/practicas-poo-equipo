@@ -20,14 +20,16 @@ public final class CapturasInterfazEF {
         return null;
     }
     private static void foto(Window ventana,Path destino) throws Exception {
-        BufferedImage imagen=new BufferedImage(ventana.getWidth(),ventana.getHeight(),BufferedImage.TYPE_INT_RGB);
-        java.awt.Graphics2D g=imagen.createGraphics();ventana.paint(g);g.dispose();ImageIO.write(imagen,"png",destino.toFile());
+        Container area=ventana instanceof JFrame marco ? marco.getContentPane()
+                : ventana instanceof JDialog dialogo ? dialogo.getContentPane() : ventana;
+        BufferedImage imagen=new BufferedImage(area.getWidth(),area.getHeight(),BufferedImage.TYPE_INT_RGB);
+        java.awt.Graphics2D g=imagen.createGraphics();area.paint(g);g.dispose();ImageIO.write(imagen,"png",destino.toFile());
     }
     public static void main(String[] args) throws Exception {
         Path carpeta=Files.createTempDirectory("ef-interfaz-");
         Path salida=Path.of(args.length>0?args[0]:"docs/EF/Capturas");Files.createDirectories(salida);
         ServicioTalleres s=new ServicioTalleres(carpeta.resolve("sistema_ef"));
-        s.registrarParticipante("P1","Ana","Pérez","12345678",16,"5to");
+        s.registrarParticipante("P1","Ana","Pérez","12345678",16,"5to","987654321");
         s.registrarTema("M1","Matemática","Resolución de problemas");
         s.registrarDocente("D1","Rosa","Gómez","11223344","Ciencias");
         s.registrarExpositor("E1","Juan","Ruiz","44332211","Didáctica");
@@ -46,18 +48,24 @@ public final class CapturasInterfazEF {
                 for(Window w:Window.getWindows()) if(w instanceof VistaPrincipal && w.isVisible())vista=(VistaPrincipal)w;
                 if(vista==null || acceso.isDisplayable())throw new AssertionError("No se completó el acceso desde el botón");
                 vista.validate();
-                JTabbedPane tabs=buscar(vista,JTabbedPane.class,"vistas");
-                if(tabs==null) {
-                    for(Component c: vista.getContentPane().getComponents()) if(c instanceof JTabbedPane)tabs=(JTabbedPane)c;
-                }
-                if(tabs==null)throw new AssertionError("No se encontraron pestañas");
+                String[] secciones={"participantes","talleres","inscripciones"};
+                buscarTabla(vista).setRowSelectionInterval(0,0);
+                buscar(vista,JTextField.class,"participante.grado").setText("5to A");
                 for(int i=0;i<3;i++){
-                    tabs.setSelectedIndex(i);vista.validate();
+                    JToggleButton opcion=buscar(vista,JToggleButton.class,"menu."+secciones[i]);
+                    if(opcion==null)throw new AssertionError("No se encontró la navegación lateral");
+                    opcion.doClick();vista.validate();
+                    if(!opcion.isSelected())throw new AssertionError("Menú sin estado activo");
+                    String campoVisible=new String[]{"participante.codigo","taller.codigo","inscripcion.taller"}[i];
+                    if(!buscar(vista,JTextField.class,campoVisible).isShowing())
+                        throw new AssertionError("La sección elegida no se muestra");
                     if(i==2){buscar(vista,JButton.class,"Consultar con SQL").doClick();
                         JTable datos=buscarTabla(vista);if(datos==null||datos.getRowCount()!=1)throw new AssertionError("JOIN sin resultado en GUI");}
                     foto(vista,salida.resolve("0"+(i+2)+"_"+new String[]{"Participantes","Talleres","Resultados"}[i]+".png"));
                 }
-                tabs.setSelectedIndex(0);
+                buscar(vista,JToggleButton.class,"menu.participantes").doClick();
+                if(!buscar(vista,JTextField.class,"participante.grado").getText().equals("5to A"))
+                    throw new AssertionError("La navegación borró el formulario");
                 buscar(vista,JTextField.class,"participante.codigo").setText("P2");
                 buscar(vista,JTextField.class,"participante.nombre").setText("Luis");
                 buscar(vista,JTextField.class,"participante.apellido").setText("Díaz");
@@ -73,11 +81,31 @@ public final class CapturasInterfazEF {
                 buscar(vista,JButton.class,"Registrar").doClick();
                 if(new ServicioTalleres(carpeta.resolve("sistema_ef")).listarParticipantes().size()!=1)
                     throw new AssertionError("La GUI aceptó DNI inválido");
-                foto(vista,salida.resolve("06_Error_en_estado.png"));vista.dispose();
+                foto(vista,salida.resolve("06_Error_en_estado.png"));
+                buscar(vista,JTextField.class,"participante.dni").setText("87654321");
+                buscar(vista,JTextField.class,"participante.telefono").setText("12A");
+                Timer cerrarTelefono=new Timer(500,event->{
+                    for(Window w:Window.getWindows())if(w instanceof JDialog && w.isVisible())w.dispose();
+                });cerrarTelefono.setRepeats(false);cerrarTelefono.start();
+                buscar(vista,JButton.class,"Registrar").doClick();
+                if(new ServicioTalleres(carpeta.resolve("sistema_ef")).listarParticipantes().size()!=1)
+                    throw new AssertionError("Se aceptó teléfono inválido");
+                buscar(vista,JTextField.class,"participante.telefono").setText("+51 912345678");
+                buscar(vista,JButton.class,"Registrar").doClick();
+                if(!new ServicioTalleres(carpeta.resolve("sistema_ef")).buscarParticipante("P2").telefono().equals("912345678"))
+                    throw new AssertionError("El teléfono no se guardó desde la interfaz");
+                vista.setSize(1080,680);vista.validate();
+                buscar(vista,JToggleButton.class,"menu.talleres").doClick();vista.validate();
+                JButton ultimo=buscar(vista,JButton.class,"Banco de preguntas");
+                ultimo.scrollRectToVisible(new java.awt.Rectangle(0,0,ultimo.getWidth(),ultimo.getHeight()));vista.validate();
+                if(ultimo.getVisibleRect().height!=ultimo.getHeight())
+                    throw new AssertionError("No se puede alcanzar la última acción en ventana reducida");
+                foto(vista,salida.resolve("07_Talleres_pantalla_pequena.png"));
+                vista.dispose();
             }catch(Throwable error){fallo[0]=error;for(Window w:Window.getWindows())w.dispose();}
         });
         if(fallo[0]!=null)throw new AssertionError("Falló recorrido Swing",fallo[0]);
-        System.out.println("GUI EF: creación de acceso e ingreso por botón, 3 pestañas, consulta JOIN y rechazo DNI capturados con datos ficticios.");
+        System.out.println("GUI EF: acceso, menú lateral, conservación del formulario, consulta JOIN, rechazo de DNI y teléfono inválidos, guardado de teléfono y ventana reducida. Datos ficticios.");
         System.exit(0);
     }
     private static JTable buscarTabla(Container c) {

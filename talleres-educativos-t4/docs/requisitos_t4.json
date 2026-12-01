@@ -4,14 +4,14 @@
     "hu": "HU01",
     "titulo": "Registrar participante",
     "rol": "coordinador del taller",
-    "accion": "registrar participantes con código, nombre, apellido, DNI, edad y grado",
+    "accion": "registrar participantes con código, nombre, apellido, DNI, edad, grado y teléfono opcional",
     "razon": "identificar a cada asistente sin confundir nombres iguales",
     "metodo": "registrarParticipante",
     "implementado": true,
     "entrada": "P1, Ana Pérez, 12345678, 16, 5to",
-    "escenario": "Código o DNI repetido",
-    "rechazo": "El sistema rechaza códigos y DNI repetidos; los nombres iguales sí son válidos.",
-    "exito": "El participante aparece con nombre, apellido, DNI, edad y grado."
+    "escenario": "Código o DNI repetido o teléfono inválido",
+    "rechazo": "Se rechazan código o DNI repetidos y teléfono con letras o longitud incorrecta. Se permiten homónimos y teléfono vacío.",
+    "exito": "El participante aparece con sus datos y su teléfono opcional normalizado; el número se conserva al reabrir la base."
   },
   {
     "id": "RF02",
@@ -25,7 +25,7 @@
     "entrada": "Un participante registrado",
     "escenario": "Lista vacía",
     "rechazo": "El sistema devuelve una lista vacía; la tabla no muestra filas.",
-    "exito": "La consulta devuelve todos los datos de cada participante registrado."
+    "exito": "La consulta devuelve todos los datos del participante, incluido teléfono si se registró."
   },
   {
     "id": "RF03",
@@ -46,14 +46,14 @@
     "hu": "HU04",
     "titulo": "Actualizar participante",
     "rol": "coordinador del taller",
-    "accion": "actualizar nombre, apellido, DNI, edad y grado de un participante",
+    "accion": "actualizar nombre, apellido, DNI, edad, grado y teléfono opcional de un participante",
     "razon": "corregir sus datos conservando el código",
     "metodo": "actualizarParticipante",
     "implementado": true,
     "entrada": "P1, Ana María López, DNI 99999999, edad 18, grado 6to",
     "escenario": "DNI ya usado por otra persona",
     "rechazo": "La actualización se rechaza y conserva el registro anterior.",
-    "exito": "El sistema conserva el código P1 y guarda nombre, apellido, DNI, edad y grado nuevos."
+    "exito": "Se conserva el código y se guardan los datos nuevos; el teléfono puede modificarse o dejarse vacío."
   },
   {
     "id": "RF05",
@@ -333,7 +333,7 @@
     "entrada": "CSV UTF-8 con seis columnas y datos válidos",
     "escenario": "DNI duplicado dentro del lote o frente al sistema",
     "rechazo": "Se informa la fila inválida y no se importa ninguna fila del lote.",
-    "exito": "El sistema registra todas las filas válidas del archivo en una sola operación."
+    "exito": "Se importan todas las filas válidas. Se aceptan seis columnas o una séptima columna final telefono; un teléfono inválido rechaza el lote."
   },
   {
     "id": "RF25",

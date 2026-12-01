@@ -1,0 +1,45 @@
+GUÍA DEL DIAGRAMA UML DE TALLERES EDUCATIVOS
+
+Archivo principal: Diagrama_de_clases_EF.pdf. Contiene las catorce clases del
+dominio. Diagrama_dominio y Diagrama_actividades ofrecen dos vistas detalladas.
+Las cajas muestran nombre, atributos privados (-) y métodos públicos (+).
+Se omiten los constructores. Los métodos heredados no se repiten en cada caja.
+
+HERENCIA
+Participante, Docente y Expositor heredan de Persona. El triángulo vacío apunta
+a Persona. Comparten código, nombre, apellido y DNI; cada subtipo tiene sus
+propios datos. Teléfono es un dato opcional específico de Participante.
+
+COMPOSICIÓN
+Taller crea su Horario. El rombo lleno está junto a Taller y la multiplicidad
+es uno a uno: cada edición tiene un intervalo de inicio y fin propio.
+
+ASOCIACIONES
+Un Taller referencia un Tema, un Docente y un Expositor. Cada responsable o
+tema puede relacionarse con cero o varios talleres, y puede existir antes de
+crear un taller. Inscripcion vincula un Participante con un Taller: cada
+inscripción tiene uno de cada uno y cada entidad admite varias inscripciones.
+Las referencias por código se comprueban en el servicio y en las claves
+foráneas de la base. La línea no significa herencia ni composición.
+
+ACTIVIDADES Y RESULTADOS
+Agenda y Material se asocian a un Taller. PreguntaTaller relaciona una pregunta
+del banco con un taller. Respuesta vincula la inscripción con una pregunta
+asignada. Satisfaccion es opcional y solo hay una por inscripción.
+Asistencia es la enumeración de estados de Inscripcion: PENDIENTE, PRESENTE
+o AUSENTE. La nota también pertenece a la inscripción, porque cada participante
+puede tener un resultado diferente en cada taller.
+
+POR QUÉ LOS MÉTODOS SON LOS DEL CÓDIGO
+Las entidades conservan datos validados y ofrecen métodos de acceso como
+telefono(), horario() o nombreCompleto(). Las operaciones de registrar,
+actualizar e inscribir corresponden a ServicioTalleres. Las ventanas y el
+repositorio se describen en el diagrama de arquitectura, separado del dominio.
+No se añade agregación a una línea solo por tener una colección: el símbolo
+debe expresar una relación de todo y parte justificada por el modelo.
+
+OTROS DIAGRAMAS DE LA ENTREGA
+Ishikawa: causas potenciales del problema que aborda el sistema.
+EDT: paquetes y entregables de análisis, diseño, desarrollo, pruebas y documentos.
+Modelo relacional: tablas, claves y referencias de la base H2.
+Arquitectura: recorrido desde el evento de la interfaz hasta la operación JDBC.

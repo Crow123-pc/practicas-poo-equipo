@@ -18,7 +18,7 @@ Esta distribución organiza el video. No atribuye retrospectivamente autoría o 
 | --- | --- | --- | --- |
 | 00:00 a 00:35 | Mario Antonio Saucedo Guerrero | Portada del proyecto y nombres del equipo. | Nombre, curso, problema de organización de talleres y propósito de la solución. |
 | 00:35 a 01:20 | Mario | Abrir el proyecto y ejecutar el JAR o NetBeans. | Java 17, controlador H2 incluido, ruta del proyecto y funcionamiento local. |
-| 01:20 a 02:20 | Aldo Smith Huaman Orbegozo | Acceso y pestaña Participantes. | Código y DNI únicos, homónimos permitidos, registro y actualización. |
+| 01:20 a 02:20 | Aldo Smith Huaman Orbegozo | Acceso, menú lateral y sección Participantes. | Código y DNI únicos, homónimos permitidos, teléfono opcional, registro y actualización. |
 | 02:20 a 03:30 | Diego Gustavo Marin Martos | Catálogos y creación de taller. | Tema, docente, expositor, descripción, cupo y horario; rechazo de fechas invertidas. |
 | 03:30 a 04:45 | Ronaldo Edwin Tanta Luicho | Inscripción y resultados. | Inscripción única, cupos, asistencia por taller y nota válida; intento con nota 21. |
 | 04:45 a 05:35 | Diego | Agenda, recurso y pregunta de evaluación. | Cómo se relaciona el contenido complementario con la edición de taller. |

@@ -74,17 +74,21 @@ La restauración se realiza en un **nombre de base nuevo** para revisar el resul
 
 ## 6 Uso de la portada y del acceso
 
-El nombre de la institución de referencia es I. E. Toribio Casanova. El emblema “TC” es tipográfico; no es un escudo oficial. Cree la contraseña inicial, repítala e ingrese. En las aperturas siguientes se solicita la misma contraseña. Una clave incorrecta conserva la pantalla de acceso y muestra un aviso. **Cerrar sesión** vuelve a la portada.
+El nombre de la institución de referencia es I. E. Toribio Casanova López. La portada utiliza la fotografía y el logo proporcionados por el estudiante, incluidos en el JAR para funcionar sin Internet. Cree la contraseña inicial, repítala e ingrese. En las aperturas siguientes se solicita la misma contraseña. **Mostrar contraseña** permite revisar lo escrito. Una clave incorrecta conserva la pantalla de acceso y muestra un aviso. **Cerrar sesión** vuelve a la portada.
+
+La ventana principal tiene un menú fijo a la izquierda: **Participantes**, **Talleres** e **Inscripciones y resultados**. Al seleccionar una opción, su formulario, acciones y tabla aparecen a la derecha. La opción activa se resalta. El cambio de sección conserva los campos que todavía no haya guardado. En secciones largas puede desplazarse verticalmente hasta las últimas acciones y la tabla; el menú lateral permanece disponible.
 
 La contraseña limita el ingreso por la interfaz. No equivale a cifrar los archivos de la computadora. Para una práctica use datos ficticios y una contraseña de demostración que no coincida con claves personales. Mantenga fuera de Git los archivos `datos`, reportes locales y credenciales.
 
 ## 7 Registro de participantes
 
-Complete código, nombre, apellido, DNI, edad y grado. El DNI usa exactamente ocho dígitos, incluidos ceros iniciales; por eso se almacena como texto. La edad admitida es de 1 a 120. Nombre y apellido aceptan letras y algunos signos propios de nombres; el grado es un texto requerido.
+Complete código, nombre, apellido, DNI, edad y grado. Puede añadir **Teléfono**, que es opcional. El DNI usa exactamente ocho dígitos, incluidos ceros iniciales; por eso se almacena como texto. La edad admitida es de 1 a 120. Nombre y apellido aceptan letras y algunos signos propios de nombres; el grado es un texto requerido.
+
+El teléfono admite nueve dígitos; al ingresar puede incluir el prefijo +51, espacios y guiones, que se normalizan antes de guardar. Si no dispone del número, deje el campo vacío. Las letras y las longitudes incorrectas producen un aviso y no se guarda la operación. El teléfono no es único: varios participantes pueden compartir un contacto. Puede modificarlo o quitarlo mediante **Actualizar**. Al abrir una base de una entrega anterior, el esquema añade automáticamente la columna vacía sin borrar los registros existentes.
 
 Pulse **Registrar** para guardar. **Listar** recupera los registros; **Buscar** usa el código; **Actualizar** conserva el código y cambia los demás datos. Al seleccionar una fila se recuperan sus campos en el formulario. **Eliminar** retira un participante sin inscripciones. Antes de eliminar una persona inscrita, cancele sus relaciones.
 
-Dos personas pueden compartir nombre y apellido. Lo que identifica cada registro es el código y el DNI; los duplicados se rechazan. **Filtrar por grado** emplea el grado del formulario y **Ordenar por apellido** compara apellido, nombre y código. **Importar CSV** acepta el encabezado `codigo;nombre;apellido;dni;edad;grado` y valida el lote antes de incorporarlo. Si una fila es inválida, se rechaza todo el lote.
+Dos personas pueden compartir nombre y apellido. Lo que identifica cada registro es el código y el DNI; los duplicados se rechazan. **Filtrar por grado** emplea el grado del formulario y **Ordenar por apellido** compara apellido, nombre y código. **Importar CSV** acepta el encabezado `codigo;nombre;apellido;dni;edad;grado` o el mismo encabezado con `telefono` como séptima columna final. Si una fila es inválida, se rechaza todo el lote.
 
 ## 8 Preparación y programación de talleres
 
@@ -116,7 +120,7 @@ El botón **Satisfacción** permite **Registrar valoración**, **Ver resumen** y
 
 ## 11 Recorrido completo de demostración
 
-1. Ingresar y presentar las tres pestañas.
+1. Ingresar y presentar las tres secciones del menú lateral y sus formularios a la derecha.
 2. Registrar un participante y mostrar lectura, actualización y eliminación de un registro de prueba.
 3. Crear tema, docente y expositor; programar un taller con descripción y horario.
 4. Intentar un horario invertido y mostrar el mensaje de rechazo.
@@ -159,7 +163,9 @@ Esta lista es un protocolo para completar durante la instalación y ensayo en ot
 | Pregunta posible | Archivo o método para mostrar | Explicación que debe comprenderse |
 | --- | --- | --- |
 | ¿Dónde inicia el programa? | `Main.main` | Organiza el arranque Swing; las reglas están en clases especializadas. |
-| ¿Dónde se crea la ventana? | `AccesoSwing` y `VistaPrincipal` | Son `JFrame`; la segunda compone las tres pestañas. |
+| ¿Dónde se crea la ventana? | `AccesoSwing` y `VistaPrincipal` | Son `JFrame`; la segunda usa `CardLayout` para mostrar la sección elegida en el menú lateral. |
+| ¿Dónde se cambia de sección? | `VistaPrincipal.opcion` | El evento del botón llama a `CardLayout.show` y conserva los formularios creados. |
+| ¿Dónde se valida y guarda el teléfono? | `Validador.telefono`, `Participante`, `RepositorioJdbc` | Se normaliza y valida antes de persistir; el esquema protege el formato y migra la base anterior. |
 | ¿Dónde están etiquetas y cajas? | `ComponentesUI` y `PanelParticipantes` | `JLabel` etiqueta y `JTextField` recoge texto. |
 | ¿Dónde se escucha el botón? | `AccionesUI.boton` | `addActionListener` asocia el evento a una operación. |
 | ¿Dónde aparece un error? | `AccionesUI.boton` | El `catch` toma `getMessage()` y lo muestra en estado y `JOptionPane`. |
@@ -186,4 +192,4 @@ Un estudiante debe poder seguir el recorrido **evento de interfaz → servicio �
 | Documentación y entregables | 2 | Word solicitado, Excel solicitado, código, backup, README, manual, SQL, video y evidencia del repositorio. |
 | Sustentación | 2 | Cada integrante explica código y decisiones, demuestra el flujo y reflexiona sobre límites y mejoras. |
 
-La rúbrica exige evidencia y dominio individual. Un documento completo no garantiza por sí solo el máximo puntaje. El video debe durar como máximo diez minutos y mostrar participación real de todos los integrantes. Este manual sirve para preparar la demostración y no reemplaza instalar y ejecutar el sistema en el equipo asignado. El uso previsto sigue siendo una aplicación local de una sola instancia; la portada y las credenciales no implementan una administración de múltiples perfiles o permisos escolares.
+Alcance de esta versión: aplicación local de una sola instancia, con contraseña de acceso y sin administración de múltiples perfiles.

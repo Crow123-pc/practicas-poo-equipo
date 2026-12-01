@@ -60,5 +60,8 @@
         <java classname="talleres.PruebasJdbcEF" fork="true" failonerror="true">
             <classpath path="${javac.classpath}:${build.classes.dir}:${build.test.classes.dir}"/>
         </java>
+        <java classname="talleres.PruebasTelefonoEF" fork="true" failonerror="true">
+            <classpath path="${javac.classpath}:${build.classes.dir}:${build.test.classes.dir}"/>
+        </java>
     </target>
 </project>

@@ -2,7 +2,7 @@ digraph Datos {
  graph [rankdir=LR,bgcolor=white,pad=.4,nodesep=.4,ranksep=.6,label="Modelo relacional H2 EF",labelloc=t,fontname="Helvetica-Bold",fontsize=20];
  node [shape=record,style="rounded,filled",fillcolor="#f1f6fa",fontname=Helvetica,fontsize=11,color="#34566f"];
  edge [fontname=Helvetica,fontsize=9,color="#34566f",arrowhead=none];
- persona[label="{persona|PK tipo, codigo\lUQ dni\lnombre, apellido\ledad, grado, area, especialidad\l}"];
+ persona[label="{persona|PK tipo, codigo\lUQ dni\lnombre, apellido\ledad, grado, telefono\larea, especialidad\l}"];
  tema[label="{tema|PK codigo\lUQ nombre\ldescripcion\l}"];
  taller[label="{taller|PK codigo\ltitulo, descripcion\linicio, fin, cupo\lFK tema_codigo\lFK docente_tipo, docente_codigo\lFK expositor_tipo, expositor_codigo\l}"];
  inscripcion[label="{inscripcion|PK/FK taller_codigo\lPK participante_codigo\lFK participante_tipo, participante_codigo\lasistencia, nota\l}"];

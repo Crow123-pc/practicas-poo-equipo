@@ -19,7 +19,7 @@ final class AccionesUI {
     AccionesUI(JFrame ventana, JLabel estado) { this.ventana = ventana; this.estado = estado; }
 
     JButton boton(JPanel panel, String titulo, Operacion operacion) {
-        JButton boton = new JButton(titulo);
+        JButton boton = EstiloUI.boton(titulo, panel.getComponentCount() == 0);
         boton.addActionListener(evento -> {
             try {
                 operacion.ejecutar();

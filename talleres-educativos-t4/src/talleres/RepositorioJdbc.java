@@ -25,7 +25,7 @@ public final class RepositorioJdbc {
     }
     private static String clave(Object... valores) { return String.join(":", Arrays.stream(valores).map(String::valueOf).toList()); }
     private static Integer nota(ResultSet r, String columna) throws SQLException { int n=r.getInt(columna); return r.wasNull() ? null : n; }
-    private static Participante participante(ResultSet r) throws SQLException { return new Participante(r.getString("codigo"),r.getString("nombre"),r.getString("apellido"),r.getString("dni"),r.getInt("edad"),r.getString("grado")); }
+    private static Participante participante(ResultSet r) throws SQLException { return new Participante(r.getString("codigo"),r.getString("nombre"),r.getString("apellido"),r.getString("dni"),r.getInt("edad"),r.getString("grado"),r.getString("telefono")); }
 
     public EstadoDatos cargar() throws IOException {
         EstadoDatos e=new EstadoDatos();
@@ -57,10 +57,10 @@ public final class RepositorioJdbc {
     private record Tabla(String nombre, String[] columnas,int claves,List<Object[]> filas) { }
     private static List<Tabla> tablas(EstadoDatos e) {
         List<Tabla> t=new ArrayList<>(); List<Object[]> p=new ArrayList<>();
-        e.participantes.values().forEach(v->p.add(new Object[]{"P",v.codigo(),v.nombre(),v.apellido(),v.dni(),v.edad(),v.grado(),null,null}));
-        e.docentes.values().forEach(v->p.add(new Object[]{"D",v.codigo(),v.nombre(),v.apellido(),v.dni(),null,null,v.area(),null}));
-        e.expositores.values().forEach(v->p.add(new Object[]{"E",v.codigo(),v.nombre(),v.apellido(),v.dni(),null,null,null,v.especialidad()}));
-        t.add(new Tabla("persona","tipo,codigo,nombre,apellido,dni,edad,grado,area,especialidad".split(","),2,p));
+        e.participantes.values().forEach(v->p.add(new Object[]{"P",v.codigo(),v.nombre(),v.apellido(),v.dni(),v.edad(),v.grado(),null,null,v.telefono()}));
+        e.docentes.values().forEach(v->p.add(new Object[]{"D",v.codigo(),v.nombre(),v.apellido(),v.dni(),null,null,v.area(),null,""}));
+        e.expositores.values().forEach(v->p.add(new Object[]{"E",v.codigo(),v.nombre(),v.apellido(),v.dni(),null,null,null,v.especialidad(),""}));
+        t.add(new Tabla("persona","tipo,codigo,nombre,apellido,dni,edad,grado,area,especialidad,telefono".split(","),2,p));
         t.add(new Tabla("tema","codigo,nombre,descripcion".split(","),1,e.temas.values().stream().map(v->new Object[]{v.codigo(),v.nombre(),v.descripcion()}).toList()));
         t.add(new Tabla("taller","codigo,titulo,descripcion,inicio,fin,cupo,tema_codigo,docente_codigo,expositor_codigo".split(","),1,e.talleres.values().stream().map(v->new Object[]{v.codigo(),v.titulo(),v.descripcion(),Timestamp.valueOf(v.horario().inicio()),Timestamp.valueOf(v.horario().fin()),v.cupo(),v.temaCodigo(),v.docenteCodigo(),v.expositorCodigo()}).toList()));
         t.add(new Tabla("inscripcion","taller_codigo,participante_codigo,asistencia,nota".split(","),2,e.inscripciones.values().stream().map(v->new Object[]{v.tallerCodigo(),v.participanteCodigo(),v.asistencia().name(),v.nota()}).toList()));
@@ -111,7 +111,7 @@ public final class RepositorioJdbc {
         } catch(SQLException ex) { throw fallo(ex); }
     }
 
-    /** Filtro ejecutado en SQL desde la pestaña Participantes. */
+    /** Filtro ejecutado en SQL desde la sección Participantes. */
     public List<Participante> participantesPorGrado(String grado) throws IOException {
         List<Participante> lista=new ArrayList<>();
         try(Connection c=conexiones.abrir(); PreparedStatement p=c.prepareStatement("SELECT * FROM persona WHERE tipo='P' AND LOWER(grado)=LOWER(?) ORDER BY codigo")) {

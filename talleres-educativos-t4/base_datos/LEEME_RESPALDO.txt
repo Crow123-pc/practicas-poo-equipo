@@ -2,6 +2,9 @@ BASE DE DATOS DE DEMOSTRACIÓN EF
 
 01_crear_esquema.sql: DDL legible del esquema real. La aplicación incorpora una copia
 idéntica en src/talleres/esquema.sql y la ejecuta al abrir una base nueva.
+También añade la columna telefono a bases anteriores con ALTER TABLE y un
+valor vacío inicial, sin eliminar los registros. El dato es opcional, de nueve
+dígitos, y está protegido por CHECK. Los respaldos de esta entrega lo incluyen.
 02_consultas_demostracion.sql: filtro y JOIN para la sustentación.
 respaldo_demo.sql: respaldo lógico real generado con SCRIPT TO de H2.
 respaldo_demo.zip: respaldo físico real generado con BACKUP TO de H2.

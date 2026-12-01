@@ -64,7 +64,7 @@ final class PanelTalleres extends JPanel {
         acciones.boton(botones, "Banco de preguntas", () -> ActividadesUI.bancoPreguntas(padre, servicio, ComponentesUI.texto(codigo)));
         mostrar(servicio.listarTalleres());
         add(ComponentesUI.vista("Talleres", "Primero registre tema, docente y expositor. El título puede repetirse en otra edición.",
-                ComponentesUI.formulario("Código", codigo, "Título", titulo, "Descripción", descripcion,
+                ComponentesUI.formularioColumnas(3, "Código", codigo, "Título", titulo, "Descripción", descripcion,
                         "Inicio AAAA-MM-DD HH:mm", inicio, "Fin AAAA-MM-DD HH:mm", fin, "Cupo", cupo,
                         "Código de tema", tema, "Código de docente", docente, "Código de expositor", expositor,
                         "Filtrar desde", desde, "Filtrar hasta", hasta), botones, tabla));

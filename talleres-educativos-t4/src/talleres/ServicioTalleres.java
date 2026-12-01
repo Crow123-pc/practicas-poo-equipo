@@ -102,7 +102,11 @@ public final class ServicioTalleres {
     // Participantes: nombres iguales son válidos; código y DNI identifican a cada persona.
     public void registrarParticipante(String codigo, String nombre, String apellido, String dni,
                                      int edad, String grado) throws IOException {
-        Participante p = new Participante(codigo, nombre, apellido, dni, edad, grado);
+        registrarParticipante(codigo, nombre, apellido, dni, edad, grado, "");
+    }
+    public void registrarParticipante(String codigo, String nombre, String apellido, String dni,
+                                     int edad, String grado, String telefono) throws IOException {
+        Participante p = new Participante(codigo, nombre, apellido, dni, edad, grado, telefono);
         cambiar(e -> {
             if (e.participantes.containsKey(p.codigo())) throw new IllegalArgumentException("Código de participante duplicado");
             validarDniDisponible(e, p, "P");
@@ -117,8 +121,12 @@ public final class ServicioTalleres {
     }
     public void actualizarParticipante(String codigo, String nombre, String apellido, String dni,
                                       int edad, String grado) throws IOException {
+        actualizarParticipante(codigo, nombre, apellido, dni, edad, grado, buscarParticipante(codigo).telefono());
+    }
+    public void actualizarParticipante(String codigo, String nombre, String apellido, String dni,
+                                      int edad, String grado, String telefono) throws IOException {
         Participante anterior = buscarParticipante(codigo);
-        Participante p = new Participante(anterior.codigo(), nombre, apellido, dni, edad, grado);
+        Participante p = new Participante(anterior.codigo(), nombre, apellido, dni, edad, grado, telefono);
         cambiar(e -> {
             validarDniDisponible(e, p, "P");
             e.participantes.put(p.codigo(), p);
@@ -423,17 +431,19 @@ public final class ServicioTalleres {
     // Archivos: importación completa o ninguna; exportación a una ruta distinta de los datos.
     public int importarParticipantes(Path ruta) throws IOException {
         List<String> filas = ArchivoCsv.leer(ruta);
-        if (filas.isEmpty() || !ArchivoCsv.separar(filas.get(0)).equals(
-                List.of("codigo", "nombre", "apellido", "dni", "edad", "grado")))
-            throw new IllegalArgumentException("Cabecera esperada: codigo;nombre;apellido;dni;edad;grado");
+        if (filas.isEmpty()) throw new IllegalArgumentException("Archivo de importación vacío");
+        List<String> cabecera = ArchivoCsv.separar(filas.get(0));
+        boolean conTelefono = cabecera.equals(List.of("codigo", "nombre", "apellido", "dni", "edad", "grado", "telefono"));
+        if (!conTelefono && !cabecera.equals(List.of("codigo", "nombre", "apellido", "dni", "edad", "grado")))
+            throw new IllegalArgumentException("Cabecera esperada: codigo;nombre;apellido;dni;edad;grado, con telefono como última columna opcional");
         if (filas.size() == 1) throw new IllegalArgumentException("Archivo de importación vacío");
         EstadoDatos nuevo = estado.copia();
         for (int n = 1; n < filas.size(); n++) {
             try {
                 List<String> c = ArchivoCsv.separar(filas.get(n));
-                if (c.size() != 6) throw new IllegalArgumentException("Se esperaban seis columnas");
+                if (c.size() != cabecera.size()) throw new IllegalArgumentException("El número de columnas no coincide con la cabecera");
                 Participante p = new Participante(c.get(0), c.get(1), c.get(2), c.get(3),
-                        Integer.parseInt(c.get(4)), c.get(5));
+                        Integer.parseInt(c.get(4)), c.get(5), conTelefono ? c.get(6) : "");
                 if (nuevo.participantes.containsKey(p.codigo())) throw new IllegalArgumentException("Código duplicado");
                 validarDniDisponible(nuevo, p, "P");
                 nuevo.participantes.put(p.codigo(), p);

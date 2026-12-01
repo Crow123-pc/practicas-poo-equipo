@@ -5,6 +5,10 @@ CREATE TABLE IF NOT EXISTS persona (
  edad INT, grado VARCHAR(60), area VARCHAR(100), especialidad VARCHAR(100),
  PRIMARY KEY(tipo,codigo), CHECK(edad IS NULL OR edad BETWEEN 1 AND 120)
 );
+-- Añade el dato a bases anteriores sin borrar participantes ni sus relaciones.
+ALTER TABLE persona ADD COLUMN IF NOT EXISTS telefono VARCHAR(9) DEFAULT '' NOT NULL;
+ALTER TABLE persona ADD CONSTRAINT IF NOT EXISTS ck_telefono
+ CHECK(telefono = '' OR REGEXP_LIKE(telefono, '^[0-9]{9}$'));
 CREATE TABLE IF NOT EXISTS tema(codigo VARCHAR(20) PRIMARY KEY,nombre VARCHAR(150) NOT NULL UNIQUE,descripcion VARCHAR(1000) NOT NULL);
 CREATE TABLE IF NOT EXISTS taller(
  codigo VARCHAR(20) PRIMARY KEY,titulo VARCHAR(150) NOT NULL,descripcion VARCHAR(1000) NOT NULL,

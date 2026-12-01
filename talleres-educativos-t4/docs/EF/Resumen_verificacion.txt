@@ -1,4 +1,4 @@
-Fecha de verificación: 28 de noviembre de 2026. Entorno: macOS, JDK incluido en NetBeans y compilación con --release 17. Resultado automático: 137 comprobaciones conformes: 25 de integridad, 60 de RF01 a RF30, 31 de extensión RF31 a RF40 y reglas relacionadas, 5 de fechas reales, 4 de rutas protegidas y 12 de JDBC.
-Se restauraron los respaldos SQL y ZIP en bases nuevas y se comprobó su lectura. Se ejecutó una copia aislada de dist desde otra ruta en esta misma computadora.
-La prueba gráfica ejecutó creación de contraseña e ingreso por botón, las tres pestañas, consulta JOIN por botón y rechazo de DNI inválido. Las seis capturas usan datos ficticios.
-El ensayo en otra computadora física del aula sigue pendiente. El video está pendiente de grabación real por el equipo; se incluye un guion de 9 minutos y 30 segundos.
+Fecha de verificación: 30 de noviembre de 2026. Entorno: macOS, JDK incluido en NetBeans y compilación con --release 17. Resultado automático: 150 comprobaciones conformes: 25 de integridad, 60 de RF01 a RF30, 31 de extensión RF31 a RF40 y reglas relacionadas, 5 de fechas reales, 4 de rutas protegidas, 12 de JDBC y 13 de teléfono, migración y compatibilidad.
+Se regeneraron los respaldos SQL y ZIP con el esquema actual y se abrieron en bases temporales nuevas. El teléfono se recupera después de guardar, reabrir y restaurar.
+La prueba gráfica comprobó creación de acceso, menú lateral de tres secciones, conservación del formulario al navegar, consulta JOIN, rechazo de DNI y teléfono inválidos, registro válido del teléfono y acceso a la última acción con una ventana reducida. Las capturas contienen datos ficticios.
+El ensayo en otra computadora física del aula sigue pendiente. El video lo añadirá el equipo; se incluye el guion.

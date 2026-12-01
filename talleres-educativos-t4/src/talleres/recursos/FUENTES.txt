@@ -8,7 +8,11 @@ y superpone un degradado para que los textos de la portada sean legibles.
 La autoría y fecha de captura de la fotografía no se han especificado.
 
 Fotografía referencial para el proyecto académico. No acredita el
-estado actual de la infraestructura. El monograma TC y la combinación de
-colores de la aplicación son elementos del diseño de este proyecto; no se
-presentan como escudo ni identidad gráfica oficial de la institución.
-La foto se incluye en los recursos del JAR para poder mostrarla sin Internet.
+estado actual de la infraestructura. La combinación de colores de la
+aplicación corresponde al diseño del proyecto académico.
+
+LOGO DEL COLEGIO
+Fuente: imagen proporcionada por el usuario el 30 de noviembre de 2026.
+Archivo recibido: codex-clipboard-03beec09-3a05-433d-bdd5-13a43353e9a9.png.
+Se muestra en la portada y en el menú lateral conservando su proporción.
+El logo y la fotografía se incluyen en el JAR para mostrarlos sin Internet.
